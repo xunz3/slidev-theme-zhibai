@@ -2,10 +2,8 @@ node_modules/
 .DS_Store
 Thumbs.db
 dist/
-dist-fixture/
 example-export/
 dist-*/
-fixtures/dist-*/
 build/
 coverage/
 .artifacts/
