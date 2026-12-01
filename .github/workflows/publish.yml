@@ -28,7 +28,7 @@ jobs:
     outputs:
       version: ${{ steps.validate.outputs.version }}
       dist_tag: ${{ steps.validate.outputs.dist_tag }}
-      source_ref: ${{ github.event.release.tag_name || inputs.tag }}
+      source_ref: ${{ steps.source.outputs.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -38,6 +38,8 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
+      - id: source
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - id: validate
         run: node scripts/validate-release.mjs
         env:
@@ -72,3 +74,21 @@ jobs:
           VERSION: ${{ needs.release.outputs.version }}
           DIST_TAG: ${{ needs.release.outputs.dist_tag }}
         run: npm publish "./package/slidev-theme-zhibai-${VERSION}.tgz" --access public --provenance --tag "$DIST_TAG" --ignore-scripts
+
+      - name: Verify the npm dist-tag and tarball integrity
+        env:
+          VERSION: ${{ needs.release.outputs.version }}
+          DIST_TAG: ${{ needs.release.outputs.dist_tag }}
+        run: |
+          package="slidev-theme-zhibai"
+          integrity="sha512-$(openssl dgst -sha512 -binary "./package/$package-$VERSION.tgz" | openssl base64 -A)"
+          for attempt in {1..12}; do
+            if curl -fsS --max-time 10 -H 'Cache-Control: no-cache' "https://registry.npmjs.org/$package/$DIST_TAG" |
+              jq -e --arg version "$VERSION" --arg integrity "$integrity" '.version == $version and .dist.integrity == $integrity' > /dev/null; then
+              echo "Verified $package@$VERSION under $DIST_TAG"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Registry dist-tag or tarball integrity did not match $package@$VERSION"
+          exit 1
