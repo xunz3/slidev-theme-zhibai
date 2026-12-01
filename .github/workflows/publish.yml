@@ -9,6 +9,10 @@ on:
         description: Existing release tag to publish
         required: true
         type: string
+      verify_only:
+        description: Check an already uploaded version without publishing again
+        default: false
+        type: boolean
       prerelease:
         description: Publish under next instead of latest
         default: false
@@ -53,7 +57,7 @@ jobs:
   publish:
     needs: [release, quality]
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     permissions:
       contents: read
       id-token: write
@@ -70,6 +74,7 @@ jobs:
           name: npm-package
           path: package
       - name: Publish the validated tarball
+        if: ${{ !inputs.verify_only }}
         env:
           VERSION: ${{ needs.release.outputs.version }}
           DIST_TAG: ${{ needs.release.outputs.dist_tag }}
@@ -82,13 +87,13 @@ jobs:
         run: |
           package="slidev-theme-zhibai"
           integrity="sha512-$(openssl dgst -sha512 -binary "./package/$package-$VERSION.tgz" | openssl base64 -A)"
-          for attempt in {1..12}; do
-            if curl -fsS --max-time 10 -H 'Cache-Control: no-cache' "https://registry.npmjs.org/$package/$DIST_TAG" |
+          for attempt in {1..60}; do
+            if curl -fsS --max-time 10 -H 'Cache-Control: no-cache' "https://registry.npmjs.org/$package/$DIST_TAG?verify=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$attempt" |
               jq -e --arg version "$VERSION" --arg integrity "$integrity" '.version == $version and .dist.integrity == $integrity' > /dev/null; then
               echo "Verified $package@$VERSION under $DIST_TAG"
               exit 0
             fi
-            sleep 5
+            sleep 15
           done
           echo "::error::Registry dist-tag or tarball integrity did not match $package@$VERSION"
           exit 1
