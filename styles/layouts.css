@@ -39,7 +39,6 @@
   letter-spacing: 0;
   line-height: var(--presentation-footer-line-height);
   padding-top: var(--presentation-footer-padding);
-  border-top: 1px solid var(--presentation-border-strong);
 }
 
 .slide-frame__content {
@@ -145,22 +144,21 @@
 .slide-layout-quote {
   position: relative;
   display: grid;
-  width: min(100%, 54rem);
+  width: min(100%, 48rem);
   max-width: 100%;
   margin: 0;
-  padding: 1.75rem 0 0 3.5rem;
+  padding: 0;
   justify-items: start;
   text-align: start;
 }
 
 .slide-layout-quote::before {
-  position: absolute;
-  top: 0;
-  left: 0;
+  display: block;
+  height: 0.66em;
   color: var(--presentation-quote-accent);
   content: "“";
   font-family: var(--presentation-font-serif);
-  font-size: 7rem;
+  font-size: 5rem;
   line-height: 1;
   pointer-events: none;
 }
@@ -192,8 +190,9 @@
   content: none;
 }
 
-.slide-layout-quote__content :where(p) {
+.slidev-layout.quote .slide-layout-quote__content p {
   margin: 0;
+  text-wrap: balance;
   line-height: inherit;
 }
 
@@ -376,6 +375,27 @@
 .slide-layout-figure--stage {
   --presentation-figure-max-width: 66rem;
   --presentation-figure-viewport-height: clamp(16rem, 52vh, 25rem);
+}
+
+/* Reserve space for the authored title and caption, then give the image
+   the remaining canvas height at every playback scale. */
+.slide-layout-figure--stage:has(> .presentation-media--image:only-of-type) {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+}
+
+.slide-layout-figure--stage > .presentation-media--image:only-of-type {
+  flex: 1;
+  min-height: 0;
+  margin-block: 0;
+  --presentation-media-shadow: none;
+  --presentation-media-radius: 0;
+}
+
+.slide-layout-figure--stage > .presentation-media--image:only-of-type > .presentation-media__viewport {
+  flex: 1;
 }
 
 .slide-layout-figure--stage > .presentation-media {

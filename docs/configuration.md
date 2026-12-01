@@ -15,7 +15,8 @@ themeConfig:
 | 字段 | 值 | 默认值 | 兼容的页级字段 |
 | --- | --- | --- | --- |
 | `preset` | `zhubai / qingdai / songmo / ucas / ict` | `zhubai` | `presentationPreset` |
-| `coverAlign` | `left / center` | `center`，所有预设封面居中 | `presentationCoverAlign` |
+| `coverAlign` | `auto / left / center` | `auto`，跟随单页预设 | `presentationCoverAlign` |
+| `density` | `spacious / normal / compact` | `normal` | — |
 | `accent` | CSS 颜色或 `auto` | 当前 preset 的结构色 | `accent` |
 | `showFooter` | `true / false / auto` | `auto`，由布局决定 | `showFooter / presentationChrome / chrome` |
 | `pageNumber` | `true / false` | `true` | `pageNumber` |
@@ -43,7 +44,11 @@ presentation:
 证据
 ```
 
-省略 `accent`、填写 `null` 或无效颜色时继承全局颜色；`accent: auto` 明确恢复当前页所选 preset 的默认色。切换单页 preset 不会隐式丢弃全局 accent。所有预设的 `coverAlign` 默认值均为 `center`；切换单页 preset 时，明确设置的全局对齐值继续继承。需要左对齐时，在全局或单页显式设置 `coverAlign: left`。
+省略 `accent`、填写 `null` 或无效颜色时继承全局颜色；`accent: auto` 明确恢复当前页所选 preset 的默认色。切换单页 preset 不会隐式丢弃全局 accent。`coverAlign: auto` 下，朱白、松墨和 ICT 从左侧起排，青黛与 UCAS 居中。旧稿要保留全套居中，可在全局设置 `coverAlign: center`。单页可用 `auto` 恢复所属预设的构图。
+
+左对齐封面将 1–40 字符的 `eyebrow` 竖排在右边缘，适合报告系列、课程名或中英双语栏目名。带图封面将眉题放在图片外侧。较长的眉题和居中封面的眉题在标题上方横排。
+
+`density` 调整正文、双栏（含原生 `two-cols-header`）、图文、代码和参考文献页的字级与间距。`spacious` 适合只讲一个观点的页面，`compact` 给公式、表格与注释留出更多空间。图文页默认将双栏可用宽度的 58% 分给图片，`mediaRatio` 可在 30–70 之间指定比例。
 
 ## 页脚文字、页脚可见性与页码
 

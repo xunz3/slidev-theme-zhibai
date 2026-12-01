@@ -61,6 +61,8 @@ $$
 ---
 layout: two-cols-header
 columnRatio: 0.6
+presentation:
+  density: compact
 ---
 
 # 结果：区分能力与校准发生分离
@@ -90,6 +92,8 @@ columnRatio: 0.6
 ---
 layout: default
 kicker: 边界 · Limitations
+presentation:
+  density: spacious
 ---
 
 # 一次实验，可以支持多大的结论？

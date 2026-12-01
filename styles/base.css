@@ -322,7 +322,17 @@
   border-top: 1px solid color-mix(in srgb, var(--presentation-border) 72%, transparent);
 }
 
+.slide-frame--default .slide-frame__content:has(> .footnotes) {
+  display: flex;
+  flex-direction: column;
+}
+
+.slide-frame--default .slide-frame__content:has(> .footnotes) > * {
+  flex-shrink: 0;
+}
+
 .slidev-layout.default .footnotes-sep {
+  width: 3rem;
   margin-top: auto;
   padding-top: 0.5rem;
 }

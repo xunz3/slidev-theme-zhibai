@@ -13,7 +13,7 @@ export const PRESENTATION_CHROME_VALUES = Object.freeze([
 ] as const)
 
 export const PRESENTATION_COVER_ALIGN_VALUES = Object.freeze([
-  'left', 'center',
+  'auto', 'left', 'center',
 ] as const)
 
 export const FRAME_VARIANTS = Object.freeze([
@@ -44,6 +44,7 @@ export type CssColorSupport = (value: string) => boolean
 export type DeckPresentationState = Readonly<{
   preset: PresentationPreset
   coverAlign: PresentationCoverAlign
+  density: 'normal' | 'spacious' | 'compact'
   chrome: PresentationChrome
   pageNumber: boolean
   accent: string | null
@@ -182,8 +183,14 @@ export const PRESENTATION_OPTIONS = Object.freeze({
   coverAlign: freezeDefinition<PresentationCoverAlign>({
     deckKey: 'coverAlign',
     slideKeys: ['presentationCoverAlign'],
-    defaultValue: 'center',
+    defaultValue: 'auto',
     normalize: normalizeCoverAlign,
+  }),
+  density: freezeDefinition<DeckPresentationState['density']>({
+    deckKey: 'density',
+    slideKeys: [],
+    defaultValue: 'normal',
+    normalize: value => normalizeEnum(value, ['normal', 'spacious', 'compact'] as const),
   }),
   chrome: freezeDefinition<PresentationChrome>({
     deckKey: 'showFooter',
@@ -363,7 +370,10 @@ export const resolvePresentation = (
 
   return Object.freeze({
     preset,
-    coverAlign,
+    density: resolved.density,
+    coverAlign: coverAlign === 'auto'
+      ? (preset === 'qingdai' || preset === 'ucas' ? 'center' : 'left')
+      : coverAlign,
     chrome,
     pageNumber,
     accent,

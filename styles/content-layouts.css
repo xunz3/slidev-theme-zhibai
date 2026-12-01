@@ -117,6 +117,10 @@
   overflow-wrap: anywhere;
 }
 
+.slide-frame--image-text .slide-frame__content {
+  container: image-slide / size;
+}
+
 .presentation-image-text {
   display: grid;
   grid-template-columns:
@@ -153,12 +157,14 @@
   width: 100%;
   min-width: 0;
   margin: 0;
-  --presentation-media-viewport-height: min(48vh, 17.5rem);
+  --presentation-media-viewport-height: min(74cqh, 21rem);
+  --presentation-media-shadow: none;
+  --presentation-media-radius: 0;
 }
 
 .presentation-image-text__figure .presentation-media__viewport {
   width: 100%;
-  height: min(48vh, 17.5rem);
+  height: var(--presentation-media-viewport-height);
   border: 0;
   background: transparent;
 }
@@ -286,7 +292,10 @@ html.dark .presentation-code-layout .slidev-code-wrapper > pre.shiki
     min-width: 0;
     height: 3.2rem;
   }
+}
 
+/* Slidev scales a logical canvas even on a narrow playback screen. */
+@container image-slide (max-width: 40rem) {
   .presentation-image-text,
   .presentation-image-text--left {
     grid-template-columns: minmax(0, 1fr);
@@ -299,10 +308,6 @@ html.dark .presentation-code-layout .slidev-code-wrapper > pre.shiki
   }
 
   .presentation-image-text__figure {
-    --presentation-media-viewport-height: min(34vh, 12rem);
-  }
-
-  .presentation-image-text__figure .presentation-media__viewport {
-    height: min(34vh, 12rem);
+    --presentation-media-viewport-height: min(40cqh, 12rem);
   }
 }

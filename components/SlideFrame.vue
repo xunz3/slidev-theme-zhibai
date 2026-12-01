@@ -117,6 +117,7 @@ const onContentKeydown = (event: KeyboardEvent) => {
     :class="[resolved.variant, { 'slidev-layout--custom-background': canvasStyle?.background || canvasStyle?.backgroundImage }]"
     :data-presentation-preset="resolved.preset"
     :data-presentation-cover-align="resolved.variant === 'cover' ? resolved.coverAlign : undefined"
+    :data-presentation-density="resolved.density"
     :style="outerStyle"
   >
     <div

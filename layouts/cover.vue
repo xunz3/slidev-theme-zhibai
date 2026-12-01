@@ -13,7 +13,7 @@ import {
 } from '../setup/media'
 import { resolveDeckAuthors } from '../setup/authors'
 import type { MediaFit } from '../setup/media'
-import type { PresentationChrome } from '../setup/presentation-config'
+import type { PresentationChrome, ResolvedPresentationState } from '../setup/presentation-config'
 
 const props = withDefaults(defineProps<{
   background?: string
@@ -126,7 +126,8 @@ const withHeadingSubtitle = (nodes: VNode[], subtitleNode: VNode): VNode[] => {
   return visit(nodes) as VNode[]
 }
 
-const CoverComposition = ({ seal }: { seal: string | false | null }) => {
+const CoverComposition = ({ presentation }: { presentation: ResolvedPresentationState }) => {
+  const { seal, coverAlign } = presentation
   const authored = slots.default?.() ?? []
   const markdownHeading = firstSlotHeading(authored)
   const displayTitle = markdownHeading ? '' : title.value
@@ -141,9 +142,17 @@ const CoverComposition = ({ seal }: { seal: string | false | null }) => {
     ? withHeadingSubtitle(authored, subtitleNode)
     : authored
 
+  // Long labels stay above the title so they can wrap horizontally.
+  const hasSpine = coverAlign === 'left'
+    && eyebrow.value.length > 0 && Array.from(eyebrow.value).length <= 40
+  const label = eyebrow.value
+    ? h('div', { class: hasSpine ? 'slide-cover__spine' : 'slide-cover__eyebrow' }, eyebrow.value)
+    : null
+
   return h('div', {
     class: ['slide-cover', {
       'slide-cover--has-title': Boolean(displayTitle),
+      'slide-cover--has-spine': hasSpine,
       'slide-cover--has-visual': hasVisual.value,
       'slide-cover--long-title': titleLength > 30,
       'slide-cover--dense-title': titleLength > 72,
@@ -151,8 +160,9 @@ const CoverComposition = ({ seal }: { seal: string | false | null }) => {
       'slide-cover--many-authors': authors.value.length > 3,
     }],
   }, [
+    hasSpine ? label : null,
     h('div', { class: 'slide-cover__main' }, [
-      eyebrow.value ? h('div', { class: 'slide-cover__eyebrow' }, eyebrow.value) : null,
+      hasSpine ? null : label,
       displayTitle ? h('h1', { class: 'slide-cover__title' }, displayTitle) : null,
       markdownHeading ? null : subtitleNode,
       h('div', { class: 'slide-cover__body' }, body),
@@ -178,6 +188,6 @@ const CoverComposition = ({ seal }: { seal: string | false | null }) => {
 
 <template>
   <SlideFrame v-slot="{ presentation }" variant="cover" :chrome="chrome" :canvas-style="style">
-    <CoverComposition :seal="presentation.seal" />
+    <CoverComposition :presentation="presentation" />
   </SlideFrame>
 </template>

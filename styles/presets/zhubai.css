@@ -87,3 +87,15 @@ html.dark .slidev-layout[data-presentation-preset="zhubai"],
 html.dark .slidev-layout[data-presentation-preset="zhubai"] .slide-frame {
   --presentation-table-header-bg: transparent;
 }
+
+/* The outer margin carries the series title like a book binding. */
+.slidev-layout.cover[data-presentation-preset="zhubai"] .slide-frame {
+  --presentation-cover-size: 4.75rem;
+  --presentation-cover-inset-x: 3.5rem;
+  --presentation-spine-accent: var(--presentation-signature);
+}
+
+.slidev-layout.cover[data-presentation-preset="zhubai"] .slide-cover__meta {
+  border-top: 0;
+  padding-bottom: 1.75rem;
+}

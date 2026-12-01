@@ -102,3 +102,26 @@ html.dark .slidev-layout[data-presentation-preset="qingdai"],
 html.dark .slidev-layout[data-presentation-preset="qingdai"] .slide-frame {
   --presentation-table-header-bg: transparent;
 }
+
+/* Set the series name between two short rules on the folio's central axis. */
+.slidev-layout.cover[data-presentation-preset="qingdai"] .slide-cover__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--presentation-brand-muted);
+  letter-spacing: 0.09em;
+}
+
+.slidev-layout.cover[data-presentation-preset="qingdai"] .slide-cover__eyebrow::before,
+.slidev-layout.cover[data-presentation-preset="qingdai"] .slide-cover__eyebrow::after {
+  width: 2.5rem;
+  height: 1px;
+  background: var(--presentation-border-strong);
+  content: "";
+}
+
+.slidev-layout.cover[data-presentation-preset="qingdai"][data-presentation-cover-align="center"] .slide-cover:not(.slide-cover--collaboration) .slide-cover__meta {
+  justify-self: center;
+  max-width: 100%;
+  min-width: min(16rem, 100%);
+}

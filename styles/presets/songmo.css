@@ -92,3 +92,24 @@ html.dark .slidev-layout[data-presentation-preset="songmo"],
 html.dark .slidev-layout[data-presentation-preset="songmo"] .slide-frame {
   --presentation-table-header-bg: transparent;
 }
+
+/* An ink opening gives way to paper when the argument begins. */
+.slidev-layout.cover[data-presentation-preset="songmo"]:not(.slidev-layout--custom-background) {
+  --zhubai-paper: #20211f;
+  --zhubai-ink: #f5f4ef;
+  --zhubai-mo: var(--zhubai-ink);
+  --zhubai-surface: #2c2d2b;
+  --presentation-focus: #ed967f;
+}
+
+.slidev-layout.cover[data-presentation-preset="songmo"] .slide-frame {
+  --presentation-cover-size: 5.75rem;
+  --presentation-cover-weight: 700;
+  --presentation-cover-measure: 100%;
+  --presentation-cover-inset-x: 3rem;
+}
+
+.slidev-layout.cover[data-presentation-preset="songmo"] .slide-cover__eyebrow {
+  font-family: var(--presentation-font-mono);
+  letter-spacing: 0.06em;
+}

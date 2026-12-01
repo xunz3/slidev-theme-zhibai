@@ -53,6 +53,7 @@ export const normalizeNativeLayouts = (root: Document | Element, context: Native
     })
     layout.dataset.presentationNative = rawVariant
     layout.dataset.presentationPreset = state.preset
+    layout.dataset.presentationDensity = state.density
     if (rawVariant === 'two-cols-header') {
       for (const [key, value] of Object.entries(columnVariables(slide.columnRatio))) {
         layout.style.setProperty(key, value)

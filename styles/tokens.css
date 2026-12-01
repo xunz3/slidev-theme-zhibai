@@ -29,6 +29,8 @@
   --presentation-two-cols-gap: 2rem;
   --presentation-content-gap: 1rem;
   --presentation-body-size: var(--presentation-size-18);
+  --presentation-lead-size: 1.375rem;
+  --presentation-metric-size: 7.5rem;
   --presentation-body-line-height: 1.55;
   --presentation-heading-scale: 1;
   --presentation-heading-weight: 600;
@@ -113,7 +115,7 @@
   --presentation-statement-size: var(--presentation-size-96);
   --presentation-quote-size: var(--presentation-body-size);
   --presentation-quote-line-height: 1.45;
-  --presentation-quote-display-size: 2.25rem;
+  --presentation-quote-display-size: 2.5rem;
   --presentation-quote-accent: var(--presentation-accent);
   --presentation-citation-size: var(--presentation-quote-size);
   --presentation-citation-padding: 0.75rem 1rem 0.65rem 2.5rem;
@@ -140,7 +142,7 @@
   --presentation-cover-weight: 600;
   --presentation-cover-measure: 18ch;
   --presentation-cover-width: 74rem;
-  --presentation-section-size: var(--presentation-size-48);
+  --presentation-section-size: 3.5rem;
   --presentation-section-index-size: 9rem;
   --presentation-closing-size: var(--presentation-size-64);
   --presentation-closing-weight: 600;

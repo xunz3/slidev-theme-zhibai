@@ -8,11 +8,11 @@ Five presets support light and dark mode. Requires Slidev 52.15.2+ and Node.js 2
 
 | Preset | Character | Structure |
 | --- | --- | --- |
-| `zhubai` · 朱白 (default) | Warm rice paper, ink, vermilion title rules and diamond bullets | Centered cover; left aligned content |
+| `zhubai` · 朱白 (default) | Warm rice paper, ink, vermilion title rules and diamond bullets | Book cover with a vertical series label and a left-aligned title |
 | `qingdai` · 青黛 | Moon-white paper and dark blue, centered titles between fine rules | Centered cover and chapter |
-| `songmo` · 松墨 | Quiet monochrome typography, with vermilion reserved for seals and focus | Centered cover; left aligned content |
+| `songmo` · 松墨 | Quiet monochrome typography, with vermilion reserved for seals and focus | Large left-aligned title on an ink cover |
 | `ucas` | Scholarly blue and the original bilingual institutional signature | Centered academic cover |
-| `ict` | Signal blue, mono labels, and a technical opening grid | Centered cover; left aligned content |
+| `ict` | Signal blue, mono labels, and a technical opening grid | Left-aligned signature, title and credits |
 
 ## Start a deck
 
@@ -58,7 +58,8 @@ Set deck-wide options in `themeConfig.presentation`. Override individual fields 
 | Option | Effect |
 | --- | --- |
 | `preset` | Select one of the five presets above. |
-| `coverAlign` | Align the cover to the left or center (default). |
+| `coverAlign` | Follow the preset (`auto`), or set `left` or `center` explicitly. |
+| `density` | Set reading slides to `normal` (default), `spacious` for speaking, or `compact` for dense evidence. |
 | `accent` | Supply a CSS color. Use `auto` on a slide to restore its preset color. |
 | `showFooter`, `pageNumber` | Control footer visibility and page numbering. Set `footer` in frontmatter to change the text. |
 | `seal` | Add a 1–4 character signature to covers, chapters, and closing slides. |
@@ -67,7 +68,7 @@ The [configuration reference](./docs/configuration.md) includes defaults, inheri
 
 ## Write slides
 
-A cover takes its title from frontmatter or a Markdown heading. Set `authors` in the **deck** frontmatter. Authors can share affiliations and include email addresses, as in the [English example](./examples/english-gallery.md).
+A cover takes its title from frontmatter or a Markdown heading. On left-aligned covers, a short `eyebrow` runs vertically along the right edge, including alongside a cover image. Set `authors` in the **deck** frontmatter. Authors can share affiliations and include email addresses, as in the [English example](./examples/english-gallery.md).
 
 Use `image` and `imageAlt` for a cover illustration, or put Markdown or a Vue component in the `::visual::` slot. The slot takes precedence over `image`. Use `background` for a full-slide image.
 

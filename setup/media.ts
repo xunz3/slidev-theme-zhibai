@@ -4,7 +4,7 @@ export const MEDIA_FITS = Object.freeze(['contain', 'cover'] as const)
 
 export const IMAGE_TEXT_MEDIA_RATIO_MIN = 30
 export const IMAGE_TEXT_MEDIA_RATIO_MAX = 70
-export const IMAGE_TEXT_MEDIA_RATIO_DEFAULT = 50
+export const IMAGE_TEXT_MEDIA_RATIO_DEFAULT = 58
 
 export type MediaFit = typeof MEDIA_FITS[number]
 export type MediaLoadState = 'missing' | 'pending' | 'ready' | 'failed'

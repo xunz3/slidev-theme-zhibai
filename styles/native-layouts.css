@@ -21,7 +21,9 @@
 
 .slidev-layout[data-presentation-native="fact"] h1 {
   font-family: var(--presentation-font-display);
-  font-size: var(--presentation-statement-size);
+  font-size: var(--presentation-metric-size);
+  letter-spacing: -0.045em;
+  margin-bottom: 0.14em;
   line-height: 1;
   font-variant-numeric: lining-nums tabular-nums;
 }
@@ -34,6 +36,7 @@
 
 .slidev-layout[data-presentation-native="two-cols-header"] :is(.col-left, .col-right) {
   min-width: 0;
+  align-content: safe center;
 }
 
 .slidev-layout[data-presentation-native="two-cols-header"] .col-header > :last-child {
@@ -46,7 +49,6 @@
     + var(--presentation-footer-gap)
     + var(--presentation-footer-padding)
     + var(--presentation-chrome-size) * var(--presentation-footer-line-height)
-    + 1px
   );
 }
 

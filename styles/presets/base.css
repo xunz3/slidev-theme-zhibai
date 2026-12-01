@@ -15,7 +15,7 @@
   --presentation-bg-elevated: var(--zhubai-surface);
   --presentation-frame-bg: transparent;
   --presentation-text: var(--zhubai-ink);
-  --presentation-text-muted: color-mix(in srgb, var(--zhubai-ink) 68%, var(--zhubai-paper));
+  --presentation-text-muted: color-mix(in srgb, var(--zhubai-ink) 74%, var(--zhubai-paper));
   --presentation-text-faint: color-mix(in srgb, var(--zhubai-ink) 45%, var(--zhubai-paper));
   --presentation-border: color-mix(in srgb, var(--zhubai-ink) 10%, transparent);
   --presentation-border-strong: color-mix(in srgb, var(--zhubai-ink) 22%, transparent);
