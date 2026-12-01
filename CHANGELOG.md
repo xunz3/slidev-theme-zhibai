@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 — 2026-12-01
+
+- Covers follow the preset by default. Zhubai, Songmo and ICT align left, with a short series label in the outer margin. Qingdai and UCAS retain their centered composition. Set `coverAlign: center` to keep older decks centered.
+- Align ICT titles with cover imagery and anchor the vertical label to the institutional mark. Give Songmo an ink cover with the headline centered vertically above the credits.
+- Add deck and slide-level `density` for reading layouts. Strengthen leads, quotations and metrics, anchor footnotes, and simplify recurring footers.
+- Give images 58% of the default image-text split. Stage figures use the height left by their titles and captions.
+
 ## 0.6.3 — 2026-10-12
 
 - Keep cover credits on transparent paper and align their boundary with the headline content grid. Remove the extra Qingdai credit rule.
