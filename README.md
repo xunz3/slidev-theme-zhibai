@@ -1,94 +1,71 @@
-# slidev-theme-zhibai
+# 知白 · Zhibai
 
-知白 (Zhibai) is a Chinese-first Slidev theme built around paper, ink, and generous space for ideas.
+A Chinese-first Slidev theme for research talks, classes and technical presentations. Covers work with a title alone. Reading slides keep their headings in the same place across layouts, densities and color modes.
 
-> 以留白，呈现所知。
-
-Five presets support light and dark mode. Requires Slidev 52.15.2+ and Node.js 20.19+.
-
-| Preset | Character | Structure |
-| --- | --- | --- |
-| `zhubai` · 朱白 (default) | Warm rice paper, ink, vermilion title rules and diamond bullets | Book cover with a vertical series label and a left-aligned title |
-| `qingdai` · 青黛 | Moon-white paper and dark blue, centered titles between fine rules | Centered cover and chapter |
-| `songmo` · 松墨 | Quiet monochrome typography, with vermilion reserved for seals and focus | Large left-aligned title on an ink cover |
-| `ucas` | Scholarly blue and the original bilingual institutional signature | Centered academic cover |
-| `ict` | Signal blue, mono labels, and a technical opening grid | Left-aligned signature, title and credits |
+[中文配置指南](./docs/configuration.md) · [Demo](./example.md) · [Examples](./examples/)
 
 ## Start a deck
 
-Install the theme in a Slidev project:
+Use Slidev 52.15.2 or later and Node.js 20.19 or later. In a Slidev project, install the theme.
 
 ```sh
 pnpm add slidev-theme-zhibai
 ```
 
-Select it in `slides.md`:
+Save the following as `slides.md` and run `pnpm exec slidev`.
 
 ```md
 ---
-theme: slidev-theme-zhibai
+theme: zhibai
 layout: cover
-title: Make room for the idea.
-subtitle: A clear opening for a thoughtful talk.
-eyebrow: Research colloquium
-date: September 2026
-authors:
-  - name: Your Name
-    institution: Your Institution
+lang: zh-CN
+title: 置信度可靠吗？
+subtitle: 数据变了，模型还能兑现它的承诺吗？
 themeConfig:
   presentation:
     preset: zhubai
 ---
 
-Your argument starts here.
-
 ---
 layout: default
+kicker: 校准 · Calibration
 ---
 
-# A useful title
+# 一百次预测里，多少次会成真？
 
-Write ordinary Slidev Markdown.
+如果模型校准得好，标为 80% 的预测，每一百次中应该有约八十次正确。
 ```
 
-## Configure a deck
+## Choose a style
 
-Set deck-wide options in `themeConfig.presentation`. Override individual fields in a slide’s `presentation` frontmatter. All presets support light and dark mode.
+| `preset` | Typography | Example |
+| --- | --- | --- |
+| `zhubai` 朱白 (default) | Left-aligned serif titles, warm paper and vermilion chapter numbers | [Research report](./examples/research-report.md) |
+| `qingdai` 青黛 | Centered covers and chapters, blue ink and fine rules | [Statistics class](./examples/course.md) |
+| `songmo` 松墨 | Bold sans-serif titles, dark opening and closing pages, monochrome tables | [Technical talk](./examples/technical-talk.md) |
 
-| Option | Effect |
-| --- | --- |
-| `preset` | Select one of the five presets above. |
-| `coverAlign` | Follow the preset (`auto`), or set `left` or `center` explicitly. |
-| `density` | Set reading slides to `normal` (default), `spacious` for speaking, or `compact` for dense evidence. |
-| `accent` | Supply a CSS color. Use `auto` on a slide to restore its preset color. |
-| `showFooter`, `pageNumber` | Control footer visibility and page numbering. Set `footer` in frontmatter to change the text. |
-| `seal` | Add a 1–4 character signature to covers, chapters, and closing slides. |
+Two institutional editions use the same field. `ucas` adds the UCAS bilingual signature to Qingdai’s centered composition. `ict` pairs Songmo’s type with the ICT signature and a blue grid on the cover, chapters and closing slide.
 
-The [configuration reference](./docs/configuration.md) includes defaults, inheritance, legacy fields, and offline fonts.
+Set defaults in `themeConfig.presentation`. Override individual fields in a slide’s `presentation` block. The [configuration guide](./docs/configuration.md) covers alignment, density, colors, footers, seals and offline fonts.
 
 ## Write slides
 
-A cover takes its title from frontmatter or a Markdown heading. On left-aligned covers, a short `eyebrow` runs vertically along the right edge, including alongside a cover image. Set `authors` in the **deck** frontmatter. Authors can share affiliations and include email addresses, as in the [English example](./examples/english-gallery.md).
+- **Cover** — Set `title` or write a Markdown heading. Add an optional `eyebrow`, `subtitle`, `date` and deck-level `authors`. The [English example](./examples/english-gallery.md) shows shared affiliations.
+- **Figures** — Use `image` and `imageAlt` beside a cover title, `::visual::` for a chart or component, or `background` for a full-slide image. The slot takes precedence over `image`.
+- **Reading pages** — Start with `# Title`. A `kicker` sits beside the heading. Use `two-cols-header` for a shared heading, `two-cols` for independent headings and `image-left` or `image-right` for a figure beside text.
+- **Chapters** — `section` numbers chapters in order. A `toc` slide can collect these automatically or use an explicit `sections` list. See the [Chinese example](./examples/preset-gallery.md) and [technical talk](./examples/technical-talk.md).
 
-Use `image` and `imageAlt` for a cover illustration, or put Markdown or a Vue component in the `::visual::` slot. The slot takes precedence over `image`. Use `background` for a full-slide image.
-
-Layouts include `cover`, `intro`, `section`, `toc`, `default`, `center`, `two-cols`, `statement`, `quote`, `figure`, `image-left`, `image-right`, `code`, `references`, and `end`. For unequal columns, set `columnRatio: 0.6` in a `two-cols` or native `two-cols-header` slide.
-
-Use `Authors`, `Badge`, `Callout`, `Figure`, `Kbd`, `Seal`, `Steps`, `Tag`, or `Timeline` directly in Markdown.
-
-```md
-<Figure src="/figures/result.png" alt="Error rates across four cohorts." caption="Held-out evaluation." treatment="framed" />
-```
-
-See the [demo deck](./example.md) and the [technical talk](./examples/technical-talk.md), [research report](./examples/research-report.md), and [course](./examples/course.md) templates.
+You can also use `Authors`, `Badge`, `Callout`, `Figure`, `Kbd`, `Seal`, `Steps`, `Tag` and `Timeline` directly in Markdown.
 
 ## Development
 
-Use Node.js 24 and pnpm 11.13.1 in this repository.
+Use Node.js 24 and pnpm 11.13.1. Run `pnpm install --frozen-lockfile`, then `pnpm dev` to open [example.md](./example.md).
 
-```sh
-pnpm install --frozen-lockfile
-pnpm dev
-```
+| Command | Result |
+| --- | --- |
+| `pnpm build` | Build the demo in `dist/`. |
+| `pnpm build:preview` | Generate both preset comparisons, downloads and three templates in `dist-preview/`. Serve this directory over HTTP. |
+| `pnpm test:layout` | Check layouts in Chromium. Run `pnpm exec playwright install chromium` if the browser is missing. |
+| `pnpm test:release` and `pnpm package:check` | Validate release tags and the npm tarball. See [releasing](./docs/releasing.md). |
 
-`pnpm build` builds the demo. `pnpm build:preview` builds the interactive preset gallery and templates in `dist-preview/`. CI builds the demo, tests release tag handling, and validates the npm tarball. See the [release instructions](./docs/releasing.md).
+Edit each gallery once in `examples/`. The preview build renders it in every preset. Keep local design studies, drafts and screenshots in `.artifacts/`.

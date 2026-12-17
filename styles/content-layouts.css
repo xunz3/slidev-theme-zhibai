@@ -119,6 +119,8 @@
 
 .slide-frame--image-text .slide-frame__content {
   container: image-slide / size;
+  display: flex;
+  flex-direction: column;
 }
 
 .presentation-image-text {
@@ -130,7 +132,9 @@
   align-items: center;
   width: 100%;
   min-width: 0;
-  height: 100%;
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
   gap: var(--presentation-image-text-gap);
 }
 
@@ -157,6 +161,7 @@
   width: 100%;
   min-width: 0;
   margin: 0;
+  max-height: 100%;
   --presentation-media-viewport-height: min(74cqh, 21rem);
   --presentation-media-shadow: none;
   --presentation-media-radius: 0;
@@ -303,11 +308,82 @@ html.dark .presentation-code-layout .slidev-code-wrapper > pre.shiki
       "narrative"
       "figure";
     align-content: start;
-    height: auto;
+    flex: none;
+    grid-template-rows: auto auto;
     gap: 1rem;
   }
 
   .presentation-image-text__figure {
     --presentation-media-viewport-height: min(40cqh, 12rem);
   }
+}
+
+/* Direct media shares the space left by prose, equations and captions.
+   Nested diagrams keep their author's own sizing and cropping. */
+.slide-frame--default .slide-frame__content:has(> figure > :is(img, video), > .grid > .obsidian-slidev-media--image, > .slide-frame__images) {
+  display: flex;
+  flex-direction: column;
+}
+
+:is(.slide-frame--default .slide-frame__content, .slide-layout-figure) > figure:has(> :is(img, video)),
+.slide-frame--default .slide-frame__content > .grid > .obsidian-slidev-media--image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  margin-block: 0;
+  gap: 0.3rem;
+}
+
+:is(.slide-frame--default .slide-frame__content, .slide-layout-figure) > figure:has(> :is(img, video)) {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 5rem;
+}
+
+:is(.slide-frame--default .slide-frame__content, .slide-layout-figure) > figure > :is(img, video),
+.slide-frame--default .slide-frame__content > .grid > .obsidian-slidev-media--image > img {
+  min-height: 0;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.slide-frame--default .slide-frame__content > .grid:has(> .obsidian-slidev-media--image):not(:has(> :not(.obsidian-slidev-media--image))) {
+  flex: 1;
+  min-height: 0;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+/* Keep a bare sequence in source order. An odd final image spans both columns. */
+.slide-frame__images,
+.slide-frame--default .slide-frame__content:has(> .obsidian-slidev-media--image + .obsidian-slidev-media--image):not(:has(> :not(h1, .slide-frame__heading, .obsidian-slidev-media--image))) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(5rem, 1fr);
+  gap: 0.75rem;
+
+  &:has(> :is(h1, .slide-frame__heading)) {
+    grid-template-rows: auto;
+  }
+
+  & > :is(h1, .slide-frame__heading, figure:nth-of-type(odd):last-child, img:nth-of-type(odd):last-child) {
+    grid-column: 1 / -1;
+  }
+}
+
+.slide-frame__images {
+  flex: 1;
+  min-height: 0;
+  place-items: center;
+}
+
+.slide-frame__images > img {
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
 }

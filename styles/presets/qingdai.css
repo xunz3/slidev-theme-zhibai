@@ -1,127 +1,110 @@
-/* 青黛: moon-white paper, blue-black structure, and centered book-like headings. */
+/* 青黛 · a central axis and fine rules, also used by the UCAS edition. */
 .slidev-layout[data-presentation-preset="qingdai"] {
-  --zhubai-paper: var(--zhubai-moon);
-  --zhubai-ink: #202a35;
-  --zhubai-accent: var(--zhubai-dai);
+  --zhubai-paper: #f2f6f7;
+  --zhubai-ink: #152e40;
+  --zhubai-accent: #295b73;
+}
+
+.slidev-layout.cover[data-presentation-preset="qingdai"] .slide-cover {
+  --presentation-cover-max-size: 5rem;
 }
 
 html.dark .slidev-layout[data-presentation-preset="qingdai"] {
-  --zhubai-paper: #12171d;
-  --zhubai-ink: #e5ebf2;
-  --zhubai-surface: #1d2630;
+  --zhubai-paper: #101e2a;
+  --zhubai-ink: #e5eff3;
+  --zhubai-accent: #a3c9d9;
+  --zhubai-surface: #1d303f;
 }
 
-.slidev-layout:is(.default, .two-cols, .code, .references, .image-left, .image-right, .image-text, .figure, .toc, .center)[data-presentation-preset="qingdai"] .slide-frame h1 {
-  padding-block: 0.25em;
-  border-bottom: 1px solid color-mix(in srgb, var(--presentation-accent) 50%, transparent);
-  text-align: center;
-}
-
-.slidev-layout[data-presentation-preset="qingdai"] .slide-frame__kicker {
-  text-align: center;
-}
-
-.slidev-layout.cover[data-presentation-preset="qingdai"] .slide-cover__meta {
-  border-top-color: var(--presentation-border-strong);
-}
-
-.slidev-layout.section[data-presentation-preset="qingdai"] .slide-layout-section {
-  grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-  justify-items: center;
-  row-gap: 1rem;
-  text-align: center;
-}
-
-.slidev-layout.section[data-presentation-preset="qingdai"] .slide-layout-section__index {
-  grid-column: 1;
-  grid-row: 1;
-  justify-self: center;
-}
-
-.slidev-layout.section[data-presentation-preset="qingdai"] .slide-layout-section__main {
-  grid-column: 1;
-  grid-row: 2;
-  text-align: center;
-}
-
-.slidev-layout.section[data-presentation-preset="qingdai"] .slide-layout-section h1 {
-  margin-inline: auto;
-}
-
-.slidev-layout.closing[data-presentation-preset="qingdai"] .presentation-closing--minimal {
-  justify-items: center;
-  text-align: center;
-}
-
-/* A measured folio: serif headings and quotes, airy reading, ruled tables. */
-.slidev-layout[data-presentation-preset="qingdai"],
-.slidev-layout[data-presentation-preset="qingdai"] .slide-frame {
+.slidev-layout[data-presentation-design="qingdai"],
+.slidev-layout[data-presentation-design="qingdai"] .slide-frame {
   --presentation-font-heading: var(--presentation-font-serif);
-  --presentation-body-line-height: 1.55;
-  --presentation-two-cols-gap: 2rem;
   --presentation-citation-align: center;
   --presentation-citation-padding: 0.75rem 1.25rem;
-  --presentation-blockquote-font-style: normal;
-  --presentation-blockquote-bg: transparent;
   --presentation-media-radius: 2px;
   --presentation-media-shadow: none;
-  --presentation-table-header-bg: transparent;
-  --presentation-table-row-alt-bg: transparent;
+  --presentation-cover-tracking: 0.02em;
+  --presentation-cover-size: 4.25rem;
+  --presentation-cover-inset-x: 3rem;
+  --presentation-section-index-size: 4.25rem;
+  --presentation-folio-ink: var(--presentation-accent);
 }
 
-.slidev-layout[data-presentation-preset="qingdai"] .presentation-callout[data-callout-family="quotation"]::before,
-.slidev-layout.quote[data-presentation-preset="qingdai"] .slide-layout-quote::before {
-  content: none;
+.slidev-layout[data-presentation-design="qingdai"] :is(.slide-frame--default, .slide-frame--two-cols, .slide-frame--figure, .slide-frame--image-text, .slide-frame--code, .slide-frame--references, .slide-frame--toc, .slide-frame--center, .col-header) h1 {
+  padding-bottom: 0.28em;
+  border-bottom: 1px solid var(--presentation-accent);
 }
 
-.slidev-layout.quote[data-presentation-preset="qingdai"] .slide-layout-quote {
-  padding: 1.5rem 1rem;
-  border-block: 1px solid var(--presentation-border-strong);
+.slidev-layout[data-presentation-design="qingdai"] .slide-frame__heading {
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--presentation-accent);
+}
+
+.slidev-layout[data-presentation-design="qingdai"] .slide-frame .slide-frame__heading h1 {
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+
+.slidev-layout[data-presentation-design="qingdai"] .slide-layout-section {
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
+  row-gap: 1.5rem;
   text-align: center;
 }
 
-.slidev-layout.quote[data-presentation-preset="qingdai"] .slide-layout-quote__meta {
-  width: min(100%, 28rem);
-  justify-items: center;
-}
-
-.slidev-layout[data-presentation-preset="qingdai"] table {
-  border-block: 1px solid var(--presentation-border-strong);
-}
-
-.slidev-layout[data-presentation-native="two-cols-header"][data-presentation-preset="qingdai"] .col-header h1 {
-  padding-block: 0.25em;
-  border-bottom: 1px solid var(--presentation-border-strong);
-  text-align: center;
-}
-
-/* Ruled and monochrome tables keep their paper surface in both modes. */
-html.dark .slidev-layout[data-presentation-preset="qingdai"],
-html.dark .slidev-layout[data-presentation-preset="qingdai"] .slide-frame {
-  --presentation-table-header-bg: transparent;
-}
-
-/* Set the series name between two short rules on the folio's central axis. */
-.slidev-layout.cover[data-presentation-preset="qingdai"] .slide-cover__eyebrow {
+.slidev-layout[data-presentation-design="qingdai"] .slide-layout-section__index,
+.slidev-layout.cover[data-presentation-design="qingdai"] .slide-cover__eyebrow {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  color: var(--presentation-brand-muted);
-  letter-spacing: 0.09em;
+  gap: 1.25rem;
+  letter-spacing: 0.085em;
 }
 
-.slidev-layout.cover[data-presentation-preset="qingdai"] .slide-cover__eyebrow::before,
-.slidev-layout.cover[data-presentation-preset="qingdai"] .slide-cover__eyebrow::after {
-  width: 2.5rem;
+.slidev-layout[data-presentation-design="qingdai"] :is(.slide-cover__eyebrow, .slide-layout-section__index)::before,
+.slidev-layout[data-presentation-design="qingdai"] :is(.slide-cover__eyebrow, .slide-layout-section__index)::after {
+  width: 4rem;
   height: 1px;
-  background: var(--presentation-border-strong);
+  background: currentColor;
+  opacity: 0.55;
   content: "";
 }
 
-.slidev-layout.cover[data-presentation-preset="qingdai"][data-presentation-cover-align="center"] .slide-cover:not(.slide-cover--collaboration) .slide-cover__meta {
+.slidev-layout[data-presentation-design="qingdai"] .presentation-closing--minimal {
+  justify-items: center;
+  text-align: center;
+}
+
+.slidev-layout[data-presentation-design="qingdai"] .presentation-callout[data-callout-family="quotation"]::before,
+.slidev-layout.quote[data-presentation-design="qingdai"] .slide-layout-quote::before {
+  content: none;
+}
+
+.slidev-layout.quote[data-presentation-design="qingdai"] .slide-layout-quote {
+  padding: 2rem 1rem;
+  border-block: 1px solid var(--presentation-accent);
+  justify-items: center;
+  text-align: center;
+}
+
+.slidev-layout.quote[data-presentation-design="qingdai"] .slide-layout-quote__meta {
+  justify-items: center;
+}
+
+.slidev-layout.cover[data-presentation-design="qingdai"][data-presentation-cover-align="center"] .slide-cover:not(.slide-cover--collaboration) .slide-cover__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   justify-self: center;
+  padding-block: 1rem 2rem;
   max-width: 100%;
   min-width: min(16rem, 100%);
+  border-color: var(--presentation-border-strong);
+}
+
+.slidev-layout.cover[data-presentation-design="qingdai"][data-presentation-cover-align="center"] .slide-cover__meta:not(.slide-cover__meta--collaboration) .slide-cover__author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 1rem;
 }

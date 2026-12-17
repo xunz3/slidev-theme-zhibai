@@ -1,3 +1,10 @@
+/* Prefer breaks after Chinese punctuation, with a fallback for long phrases. */
+.slidev-layout:is(.section, .closing, .statement) h1 {
+  line-break: strict;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
 /* Preset roles follow the frame so deck and slide accents stay isolated. */
 .slidev-layout[data-presentation-native],
 .slidev-layout[data-presentation-preset] .slide-frame {
@@ -6,13 +13,10 @@
   --presentation-family-info-surface: color-mix(in srgb, var(--presentation-accent) 6%, transparent);
   --presentation-sequence-node-bg: var(--presentation-accent);
   --presentation-sequence-rail: var(--presentation-chrome-accent);
-  --presentation-table-header-bg: color-mix(in srgb, var(--zhubai-accent) 3%, transparent);
-  --presentation-code-border: color-mix(in srgb, var(--presentation-accent) 22%, var(--presentation-border));
   --presentation-code-copy-color: color-mix(in srgb, var(--presentation-accent) 72%, var(--presentation-text));
   --presentation-inline-code-bg: color-mix(in srgb, var(--presentation-accent) 8%, transparent);
   --presentation-inline-code-border: color-mix(in srgb, var(--presentation-accent) 22%, var(--presentation-border));
   --presentation-blockquote-border: var(--presentation-border);
-  --presentation-callout-border: color-mix(in srgb, var(--presentation-accent) 54%, transparent);
   --slidev-code-font-family: var(--presentation-font-mono);
   --slidev-code-font-size: var(--presentation-code-size);
   --slidev-code-line-height: var(--presentation-code-line-height);
@@ -29,7 +33,6 @@
 
 html.dark .slidev-layout[data-presentation-native],
 html.dark .slidev-layout[data-presentation-preset] .slide-frame {
-  --presentation-table-header-bg: color-mix(in srgb, var(--zhubai-accent) 11%, transparent);
   --presentation-inline-code-bg: color-mix(in srgb, var(--presentation-accent) 13%, transparent);
 }
 
@@ -38,37 +41,28 @@ html.dark .slidev-layout[data-presentation-preset] .slide-frame {
   z-index: 1;
 }
 
-.slidev-layout[data-presentation-preset] .slide-frame__footer--page-only .slide-frame__page {
+.slide-frame__footer--page-only .slide-frame__page {
   grid-column: 2;
 }
 
-.slidev-layout[data-presentation-preset] .slide-frame__page {
+.slide-frame__page {
   display: flex;
   align-items: baseline;
-  gap: 0.4em;
-  color: var(--presentation-text-muted);
-  font-family: var(--presentation-font-mono);
-  font-size: 0.72rem;
-  font-variant-numeric: tabular-nums;
+  gap: 0.55em;
+  font-family: var(--presentation-font-label);
+  line-height: 1;
+}
+
+.slide-frame__page-current {
+  color: var(--presentation-folio-ink, var(--presentation-text));
+  font-size: 1.2em;
   font-weight: 600;
 }
 
-.slidev-layout[data-presentation-preset] .slide-frame__page-divider,
-.slidev-layout[data-presentation-preset] .slide-frame__page-total {
+.slide-frame__page-divider,
+.slide-frame__page-total {
   color: var(--presentation-text-muted);
   font-weight: 400;
-}
-
-.slidev-layout[data-presentation-preset] .slide-frame table {
-  border: 0;
-}
-
-.slidev-layout[data-presentation-preset] .slide-frame th {
-  border-bottom: 1px solid var(--presentation-table-rule-color);
-}
-
-.slidev-layout[data-presentation-preset] .slide-frame tbody tr:last-child td {
-  border-bottom: 0;
 }
 
 .slidev-layout[data-presentation-preset] .slide-frame pre {
@@ -89,10 +83,6 @@ html.dark .slidev-layout[data-presentation-preset] .slide-frame {
   --presentation-content-gap: 0.6rem;
   --presentation-slide-title-size: 30px;
   --slidev-code-padding: 0.8rem 1rem;
-}
-
-.slidev-layout.two-cols[data-presentation-preset] .slide-frame h1 {
-  font-size: 30px;
 }
 
 .slidev-layout.two-cols[data-presentation-preset] .presentation-callout:not([data-callout-family="quotation"]) {
@@ -133,14 +123,6 @@ html.dark .slidev-layout[data-presentation-preset] pre.shiki {
   background: color-mix(in srgb, var(--presentation-code-bg) 45%, var(--shiki-dark-bg, var(--presentation-bg)));
 }
 
-.slidev-layout:is(.default, .two-cols, .code, .references, .image-left, .image-right)[data-presentation-preset] .slide-frame h1 {
-  margin-bottom: 0.82em;
-  font-family: var(--presentation-font-heading);
-  font-size: calc(var(--presentation-slide-title-size) * var(--presentation-heading-scale));
-  font-weight: var(--presentation-heading-weight);
-  line-height: var(--presentation-heading-line-height);
-}
-
 /* Keep bilingual two-column titles and tables within the same reading budget. */
 .slidev-layout.two-cols[data-presentation-preset] .slide-frame h1 {
   margin-bottom: 0.5em;
@@ -161,530 +143,65 @@ html.dark .slidev-layout[data-presentation-preset] pre.shiki {
   color: var(--presentation-text-muted);
 }
 
-.slidev-layout.cover[data-presentation-preset] .slide-frame {
-  --presentation-cover-inset-x: var(--presentation-slide-inset);
-  --presentation-cover-inset-y: 2.25rem;
-  padding: var(--presentation-cover-padding, 2.25rem 4rem);
-  padding-inline: 0;
-  padding-bottom: 0;
-}
-
-/* Optional cover chrome shares the inset of the headline and credits. */
-.slidev-layout.cover[data-presentation-preset] .slide-frame__footer {
-  margin-inline: var(--presentation-cover-inset-x, 4rem);
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-frame--chrome {
-  padding-bottom: 0.75rem;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-frame__content,
-.slidev-layout.section[data-presentation-preset] .slide-frame__content {
-  display: block;
-  overflow: auto;
-  scrollbar-gutter: auto;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) auto;
-  grid-template-areas: "main" "meta";
-  align-content: stretch;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  min-width: 0;
-  margin: 0;
-  gap: 0;
-  text-align: left;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__main {
-  grid-area: main;
-  display: grid;
-  justify-items: start;
-  align-content: end;
-  align-self: stretch;
-  padding-block: 1rem clamp(3rem, 8vh, 5rem);
-  min-width: 0;
-  width: 100%;
-  gap: 0.8rem;
-}
-
-/* Keep text-only titles optically centered within the area above their credits. */
-.slidev-layout.cover:is([data-presentation-preset="zhubai"], [data-presentation-preset="default"], [data-presentation-preset="qingdai"], [data-presentation-preset="songmo"]) .slide-cover:not(.slide-cover--has-visual) .slide-cover__main {
-  align-content: center;
-}
-
-/* The eyebrow takes one extra grid column beyond the title or visual. */
-.slidev-layout.cover[data-presentation-preset] .slide-cover--has-spine:not(.slide-cover--has-visual) {
-  column-gap: 2rem;
-}
-
-.slide-cover__spine {
-  grid-column: -1 / span 1;
-  grid-row: 1 / -1;
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
-  align-self: stretch;
-  justify-self: end;
-  margin-bottom: 1.75rem;
-  border-inline-start: 2px solid var(--presentation-spine-accent, var(--presentation-accent));
-  padding-inline-start: 0.6rem;
-  padding-block-start: 0.7rem;
-  writing-mode: vertical-rl;
-  border-block-start: 1px solid var(--presentation-border-strong);
-  color: var(--presentation-text-muted);
-  font-family: var(--presentation-font-label);
-  font-size: 0.875rem;
-  letter-spacing: 0.07em;
-  line-height: 1.2;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__eyebrow {
-  margin: 0 0 0.35rem;
-  color: var(--presentation-accent);
-  font-family: var(--presentation-font-label);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  line-height: 1.3;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__title {
-  max-width: var(--presentation-cover-measure, 18ch);
-  margin: 0;
-  color: var(--presentation-brand-title, var(--presentation-text));
-  font-family: var(--presentation-font-display);
-  font-size: var(--presentation-cover-size, 64px);
-  font-weight: var(--presentation-cover-weight, 600);
-  letter-spacing: var(--presentation-cover-tracking, -0.01em);
-  line-height: var(--presentation-cover-leading, 1.02);
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover--long-title .slide-cover__title {
-  max-width: 100%;
-  font-size: var(--presentation-cover-long-size, 52px);
-  line-height: 1.08;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover--dense-title .slide-cover__title {
-  font-size: var(--presentation-cover-dense-size, 40px);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__subtitle {
-  max-width: 44rem;
-  margin: 0;
-  color: var(--presentation-text-muted);
-  font-family: var(--presentation-font-quote);
-  font-size: 21px;
-  line-height: 1.45;
-  text-wrap: pretty;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__body {
-  display: grid;
-  justify-items: start;
-  width: min(100%, 54rem);
-  margin: 0;
-  gap: 0.55rem;
-  font-size: 1.125rem;
-  color: var(--presentation-text);
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__body > :last-child {
-  margin-bottom: 0;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__body > h1:first-child {
-  max-width: var(--presentation-cover-measure, 18ch);
-  margin: 0;
-  color: var(--presentation-brand-title, var(--presentation-text));
-  font-family: var(--presentation-font-display);
-  font-size: var(--presentation-cover-size, 5rem);
-  font-weight: var(--presentation-cover-weight, 600);
-  letter-spacing: var(--presentation-cover-tracking, -0.02em);
-  line-height: var(--presentation-cover-leading, 1.02);
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover--long-title .slide-cover__body > h1:first-child {
-  max-width: 100%;
-  font-size: var(--presentation-cover-long-size, 3.8rem);
-  line-height: 1.08;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover--dense-title .slide-cover__body > h1:first-child {
-  font-size: var(--presentation-cover-dense-size, 2.8rem);
-  line-height: 1.12;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__meta {
+/* Folio and title are independent tracks. Omitting both number and seal
+   collapses the first track. A long title cannot detach the seal. */
+.slide-layout-section {
   position: relative;
-  z-index: 1;
-  grid-area: meta;
-  justify-self: stretch;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  width: auto;
-  margin: 0;
-  padding: 1.2rem 0;
-  border-top: 1px solid var(--presentation-border);
-  background: var(--presentation-cover-meta-bg, transparent);
-  font-family: var(--presentation-font-sans);
-  font-size: 16px;
-  line-height: 1.35;
-  gap: 0.5rem 2rem;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__authors {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  width: auto;
-  margin: 0;
-  padding: 0;
-  gap: 0.5rem 1.4rem;
-  list-style: none;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__author {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__author-name {
-  color: var(--presentation-text);
-  font-weight: 600;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__author-details {
-  margin-top: 0.14rem;
-  color: var(--presentation-text-muted);
-  font-size: 14px;
-  line-height: 1.35;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__date {
-  justify-self: end;
-  color: var(--presentation-text-muted);
-  font-family: var(--presentation-font-label);
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-}
-
-/* A collaboration has one byline grid and shared affiliations, leaving the
-   headline its own area even when names and English institution names are long. */
-.slidev-layout.cover[data-presentation-preset] .slide-cover--collaboration .slide-cover__main {
-  padding-bottom: 2rem;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__credits {
-  grid-column: 1 / -1;
-  display: grid;
-  min-width: 0;
+  align-content: safe center;
+  column-gap: 3rem;
   width: 100%;
-  gap: 0.65rem;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__credits .slide-cover__authors {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.65rem 1.4rem;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__credits:is([data-author-count="2"], [data-author-count="4"]) .slide-cover__authors {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__author-email {
-  display: block;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__affiliation-mark {
-  margin-left: 0.15em;
-  color: var(--presentation-text-muted);
-  font-family: var(--presentation-font-sans);
-  font-size: 0.7em;
-  line-height: 0;
-  vertical-align: super;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__institutions {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  gap: 0.2rem;
-  list-style: none;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__institution {
-  margin: 0;
-  padding: 0;
-  color: var(--presentation-text-muted);
-  font-size: 14px;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__institution .slide-cover__affiliation-mark {
-  margin: 0 0.35em 0 0;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__meta--collaboration .slide-cover__date {
-  grid-column: 1;
-  grid-row: 2;
-  justify-self: start;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__meta--collaboration > .presentation-seal {
-  grid-column: -2;
-  grid-row: 2;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover--many-authors {
-  --presentation-cover-long-size: 40px;
-  --presentation-cover-dense-size: 34px;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover--many-authors .slide-cover__main {
-  padding-block: 0.5rem 1.25rem;
-  gap: 0.6rem;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover--many-authors .slide-cover__subtitle {
-  font-size: 18px;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover--many-authors .slide-cover__body {
-  font-size: 16px;
-  line-height: 1.45;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover--many-authors .slide-cover__meta {
-  padding-block: 0.75rem;
-  row-gap: 0.4rem;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover--many-authors .slide-cover__credits {
-  gap: 0.45rem;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover--many-authors .slide-cover__authors {
-  gap: 0.4rem 1.2rem;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover--many-authors .slide-cover__credits[data-author-count="8"] .slide-cover__authors {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover--many-authors .slide-cover__author {
-  font-size: 15px;
-  line-height: 1.3;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover--many-authors .slide-cover__author-details {
-  font-size: 13px;
-  line-height: 1.2;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover--many-authors .slide-cover__institution {
-  font-size: 13px;
-  line-height: 1.3;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover--has-visual {
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  grid-template-rows: minmax(0, 1fr) auto;
-  grid-template-areas: "main visual" "meta meta";
-  column-gap: clamp(2rem, 4vw, 4rem);
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__visual {
-  position: relative;
-  grid-area: visual;
-  display: grid;
-  align-self: stretch;
-  align-content: center;
-  justify-items: center;
-  width: 100%;
-  min-width: 0;
-  max-width: none;
-  overflow: clip;
-  padding-block: 1rem clamp(3rem, 8vh, 5rem);
-  margin: 0;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__visual > .presentation-media {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__visual > :where(img, svg, video, iframe) {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  max-height: 52vh;
-}
-
-.slidev-layout.cover[data-presentation-preset][data-presentation-cover-align="center"] .slide-cover {
-  justify-items: center;
-  text-align: center;
-}
-
-.slidev-layout.cover[data-presentation-preset][data-presentation-cover-align="center"] .slide-cover__main,
-.slidev-layout.cover[data-presentation-preset][data-presentation-cover-align="center"] .slide-cover__body {
-  justify-items: center;
-}
-
-.slidev-layout.cover[data-presentation-preset][data-presentation-cover-align="center"] .slide-cover__meta {
-  justify-self: stretch;
-  width: auto;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  text-align: center;
-}
-
-.slidev-layout.cover[data-presentation-preset][data-presentation-cover-align="center"] .slide-cover__authors {
-  justify-content: center;
-}
-
-.slidev-layout.cover[data-presentation-preset][data-presentation-cover-align="center"] .slide-cover__date {
-  justify-self: center;
-}
-
-.slidev-layout.cover[data-presentation-preset][data-presentation-cover-align="center"] .slide-cover__meta--collaboration {
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-}
-
-.slidev-layout.cover[data-presentation-preset][data-presentation-cover-align="center"] .slide-cover__meta--collaboration .slide-cover__date {
-  grid-column: 2;
-  justify-self: center;
-}
-
-.slidev-layout.cover[data-presentation-preset][data-presentation-cover-align="center"] .slide-cover__meta--collaboration > .presentation-seal {
-  grid-column: 3;
-}
-
-.slidev-layout.cover[data-presentation-preset][data-presentation-cover-align="center"] .slide-cover--has-visual {
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  grid-template-areas: "main visual" "meta meta";
-}
-
-.slidev-layout.cover[data-presentation-preset][data-presentation-cover-align="center"] .slide-cover__visual {
-  width: 100%;
-}
-
-.slidev-layout.section[data-presentation-preset] .slide-frame__content,
-.slidev-layout.closing[data-presentation-preset] .slide-frame__content {
-  padding: 0;
-}
-
-.slidev-layout.section[data-presentation-preset] .slide-frame__content {
-  display: grid;
-  place-items: center;
-}
-
-.slidev-layout.section[data-presentation-preset] .slide-layout-section {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto minmax(0, 68ch);
-  align-content: center;
-  align-items: center;
-  justify-content: center;
-  width: fit-content;
-  max-width: 100%;
   min-height: 100%;
-  margin-inline: auto;
-  column-gap: clamp(2rem, 5vw, 4rem);
-  text-align: left;
+  padding-inline: 1.25rem;
   isolation: isolate;
 }
 
-.slidev-layout.section[data-presentation-preset] .slide-layout-section__index {
-  position: relative;
-  z-index: 0;
-  grid-column: 1;
-  grid-row: 1;
-  justify-self: end;
-  white-space: nowrap;
-  color: var(--presentation-section-index-color);
-  font-family: var(--presentation-font-label);
-  font-size: var(--presentation-section-index-size);
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
-  line-height: 0.8;
-  letter-spacing: -0.06em;
-  pointer-events: none;
-}
-
-.slidev-layout.section[data-presentation-preset] .slide-layout-section__main {
-  position: relative;
-  z-index: 1;
-  grid-column: 2;
-  grid-row: 1;
-  min-width: 0;
-  width: 100%;
-  padding: 0;
-}
-
-.slidev-layout.section[data-presentation-preset="ucas"] .slide-frame .slide-layout-section {
+.slide-layout-section:not(:has(.slide-layout-section__folio)) {
   grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-  justify-items: center;
-  row-gap: 1rem;
-  text-align: center;
 }
 
-.slidev-layout.section[data-presentation-preset="ucas"] .slide-frame .slide-layout-section__index {
-  grid-column: 1;
-  grid-row: 1;
-  justify-self: center;
+.slide-layout-section__folio {
+  position: relative;
+  width: fit-content;
 }
 
-.slidev-layout.section[data-presentation-preset="ucas"] .slide-frame .slide-layout-section__main {
-  grid-column: 1;
-  grid-row: 2;
-  text-align: center;
-}
-
-.slidev-layout.section[data-presentation-preset] .slide-layout-section__kicker {
+.slide-layout-section__index {
   display: block;
-  margin: 0 0 0.7rem;
-  color: var(--presentation-accent);
-  font-family: var(--presentation-font-label);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  line-height: 1.3;
+  font: 400 var(--presentation-section-index-size)/1 var(--presentation-font-display);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.055em;
+  color: var(--presentation-section-index-color);
 }
 
-.slidev-layout.section[data-presentation-preset] .slide-layout-section__main > h1 {
-  max-width: 16ch;
-  margin: 0 0 0.3em;
-  color: var(--presentation-text);
-  font-family: var(--presentation-font-display);
-  font-size: var(--presentation-section-size, 48px);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.06;
+.slide-layout-section__index + .slide-layout-section__seal {
+  position: absolute;
+  bottom: -0.75rem;
+  right: -0.5rem;
+}
+
+.slide-layout-section__kicker {
+  margin-bottom: 1.25rem;
+  color: var(--presentation-brand-muted);
+  font: 600 0.9375rem/1.3 var(--presentation-font-label);
+  letter-spacing: 0.07em;
+}
+
+.slidev-layout.section .slide-layout-section__main > h1 {
+  margin: 0 0 0.4em;
+  font: 600 var(--presentation-section-size)/1.18 var(--presentation-font-display);
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
+}
+
+.slide-layout-section__main > p {
+  color: var(--presentation-text-muted);
+  font-size: 1.25rem;
   text-wrap: balance;
 }
 
-.slidev-layout.section[data-presentation-preset] .slide-layout-section__main > :last-child {
+.slidev-layout.section .slide-layout-section__main > :last-child {
   margin-bottom: 0;
 }
 
@@ -692,7 +209,7 @@ html.dark .slidev-layout[data-presentation-preset] pre.shiki {
   display: grid;
   align-content: center;
   justify-items: center;
-  width: min(100%, 68ch);
+  width: 100%;
   min-height: 100%;
   margin-inline: auto;
   text-align: center;
@@ -739,80 +256,18 @@ html.dark .slidev-layout[data-presentation-preset] pre.shiki {
   line-height: 1.6;
 }
 
-.slidev-layout.closing[data-presentation-preset] .presentation-closing--minimal {
-  width: min(100%, 68rem);
+.presentation-closing--minimal {
+  width: 100%;
   justify-items: start;
   text-align: left;
 }
 
-.slidev-layout.closing[data-presentation-preset="ucas"] .slide-frame__content,
-.slidev-layout.closing[data-presentation-preset="ict"] .slide-frame__content {
-  padding-top: var(--presentation-closing-top-reserve, 5.5rem);
+.slide-frame:is(.slide-frame--closing, .slide-frame--section) > img:first-child + .slide-frame__content {
+  padding-top: var(--presentation-closing-top-reserve, 4.25rem);
 }
 
 .slidev-layout.closing[data-presentation-preset] .presentation-closing--minimal h1 {
-  max-width: var(--presentation-closing-measure, 17ch);
-}
-
-/* Short display covers and content-heavy covers have separate type budgets. */
-.slidev-layout.cover[data-presentation-preset] .slide-cover--has-visual {
-  --presentation-cover-size: 52px;
-  --presentation-cover-long-size: 44px;
-  --presentation-cover-dense-size: 36px;
-  --presentation-cover-visual-height: min(52vh, 16rem);
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover--has-visual .slide-cover__main {
-  gap: 0.55rem;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover--has-visual .slide-cover__subtitle {
-  font-size: 18px;
-  line-height: 1.4;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover--has-visual .slide-cover__body {
-  font-size: 1.125rem;
-  line-height: 1.45;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__visual :is(svg, img, video) {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  max-height: var(--presentation-cover-visual-height, 13rem);
-  object-fit: var(--presentation-media-fit, contain);
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__visual .presentation-media__viewport {
-  height: var(--presentation-cover-visual-height, min(52vh, 16rem));
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.slidev-layout.cover[data-presentation-preset][data-presentation-cover-align="center"] .slide-cover--has-visual {
-  --presentation-cover-size: 52px;
-  --presentation-cover-long-size: 44px;
-  --presentation-cover-dense-size: 36px;
-}
-
-/* Long English headlines need a smaller measure in a visual cover. Keep its
-   text and figure above a full collaboration rather than letting the grid clip. */
-.slidev-layout.cover[data-presentation-preset] .slide-cover--has-visual.slide-cover--dense-title {
-  --presentation-cover-dense-size: 32px;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover--has-visual.slide-cover--dense-title :is(.slide-cover__main, .slide-cover__visual) {
-  padding-block: 0.75rem 1.5rem;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover--has-visual.slide-cover--many-authors {
-  --presentation-cover-long-size: 36px;
-  --presentation-cover-dense-size: 30px;
-  --presentation-cover-visual-height: 10rem;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  column-gap: 2rem;
+  max-width: var(--presentation-closing-measure, 100%);
 }
 
 @keyframes presentation-enter {
@@ -863,11 +318,11 @@ html.dark .slidev-layout[data-presentation-preset] pre.shiki {
 /* Optional content kickers participate in the heading's reading order. */
 .slidev-layout[data-presentation-preset] .slide-frame__kicker {
   margin: 0 0 0.65rem;
-  color: var(--presentation-accent);
+  color: var(--presentation-kicker-ink, var(--presentation-accent));
   font-family: var(--presentation-font-label);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.055em;
   line-height: 1.3;
 }
 
@@ -878,42 +333,6 @@ html.dark .slidev-layout[data-presentation-preset] pre.shiki {
 .slidev-layout[data-presentation-preset] .slide-frame ol > li::marker {
   color: var(--presentation-text);
   font-variant-numeric: tabular-nums;
-}
-
-.slidev-layout.section:is([data-presentation-preset="zhubai"], [data-presentation-preset="default"], [data-presentation-preset="qingdai"]) .slide-layout-section__index {
-  font-family: var(--presentation-font-serif);
-  font-variant-numeric: oldstyle-nums;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__meta:has(> .presentation-seal) {
-  grid-template-columns: minmax(0, 1fr) auto auto;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__meta > .presentation-seal {
-  justify-self: end;
-}
-
-.slidev-layout.section[data-presentation-preset] :is(.slide-layout-section__seal, .slide-layout-section__dot) {
-  z-index: 1;
-  grid-column: 1;
-  grid-row: 1;
-  align-self: end;
-  justify-self: end;
-  transform: translate(0.45rem, 0.45rem) rotate(-2deg);
-}
-
-.slidev-layout.section[data-presentation-preset] .slide-layout-section__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--presentation-signature);
-}
-
-.slidev-layout.section[data-presentation-preset]:has(.slide-layout-section__seal):not(:has(.slide-layout-section__index)) .slide-layout-section__seal {
-  align-self: center;
-  transform: rotate(-2deg);
 }
 
 /* A smaller visual rise and a short stamp finish the cover's text entrance. */
@@ -937,70 +356,27 @@ html.dark .slidev-layout[data-presentation-preset] pre.shiki {
   }
 }
 
-/* The optional seal never creates empty metadata columns. */
-.slidev-layout.cover[data-presentation-preset] .slide-cover__meta:has(> .presentation-seal):not(:has(.slide-cover__authors)),
-.slidev-layout.cover[data-presentation-preset] .slide-cover__meta:has(> .presentation-seal):not(:has(.slide-cover__date)) {
-  grid-template-columns: minmax(0, 1fr) auto;
-}
-
-.slidev-layout.cover[data-presentation-preset] .slide-cover__meta:has(> .presentation-seal):not(:has(.slide-cover__authors)):not(:has(.slide-cover__date)) {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-/* Hiding the optional folio must also remove its empty composition track. */
-.slidev-layout.section[data-presentation-preset] .slide-layout-section:not(:has(.slide-layout-section__index)):not(:has(.slide-layout-section__seal)) {
-  grid-template-columns: minmax(0, 68ch);
-}
-
-.slidev-layout.section[data-presentation-preset] .slide-layout-section:not(:has(.slide-layout-section__index)):not(:has(.slide-layout-section__seal)) .slide-layout-section__main {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-/* Centered chapters give the folio its own track so the seal follows its edge. */
-.slidev-layout.section:is([data-presentation-preset="qingdai"], [data-presentation-preset="ucas"]) .slide-frame .slide-layout-section:has(.slide-layout-section__index, .slide-layout-section__seal) {
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-}
-
-.slidev-layout.section:is([data-presentation-preset="qingdai"], [data-presentation-preset="ucas"]) .slide-frame :is(.slide-layout-section__index, .slide-layout-section__seal) {
-  grid-column: 2;
-}
-
-.slidev-layout.section:is([data-presentation-preset="qingdai"], [data-presentation-preset="ucas"]) .slide-frame .slide-layout-section__main {
-  grid-column: 1 / -1;
-}
-
 /* A spoken opening sentence and its supporting detail have different measures. */
-.slide-frame--default .slide-frame__content > h1 + p:not(:has(img, svg, code, .katex)) {
+.slide-frame--default .slide-frame__content > :is(h1, .slide-frame__heading) + p:not(:has(img, svg, code, .katex)) {
   max-width: 64ch;
+  text-wrap: balance;
   font-size: var(--presentation-lead-size);
   line-height: 1.42;
 }
 
-.slide-frame--default .slide-frame__content {
-  align-content: safe center;
-}
-
-/* Let evidence slides fill the canvas from the top. */
-.slide-frame--default .slide-frame__content:has(table, pre, .footnotes, .presentation-media) {
-  align-content: start;
-}
-
+/* Density changes reading rhythm without moving the heading or the footer. */
 .slidev-layout:is(.default, .two-cols, .two-cols-header, .image-text, .code, .references)[data-presentation-density="spacious"],
 .slidev-layout[data-presentation-density="spacious"] :is(.slide-frame--default, .slide-frame--two-cols, .slide-frame--image-text, .slide-frame--code, .slide-frame--references) {
   --presentation-body-size: 1.375rem;
   --presentation-lead-size: 1.625rem;
-  --presentation-slide-inset: 3.5rem;
-  --presentation-slide-inset-top: 2.5rem;
   --presentation-content-gap: 1.35rem;
 }
 
 .slidev-layout:is(.default, .two-cols, .two-cols-header, .image-text, .code, .references)[data-presentation-density="compact"],
 .slidev-layout[data-presentation-density="compact"] :is(.slide-frame--default, .slide-frame--two-cols, .slide-frame--image-text, .slide-frame--code, .slide-frame--references) {
   --presentation-body-size: 1.0625rem;
+  --presentation-table-size: 1rem;
   --presentation-lead-size: 1.125rem;
-  --presentation-slide-inset: 1.75rem;
-  --presentation-slide-inset-top: 1.5rem;
   --presentation-content-gap: 0.625rem;
   --presentation-list-spacing: 0.16em;
 }

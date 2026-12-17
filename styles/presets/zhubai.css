@@ -1,101 +1,83 @@
-/* 朱白: warm paper, ink structure, and a restrained cinnabar signature. */
-.slidev-layout:not([data-presentation-preset]),
-.slidev-layout[data-presentation-preset="default"],
-.slidev-layout[data-presentation-preset="zhubai"] {
-  --zhubai-paper: #faf8f3;
-  --zhubai-ink: #232019;
-  --zhubai-accent: var(--zhubai-ink);
-  --presentation-toc-number: var(--zhubai-zhu);
-}
-
-html.dark .slidev-layout:not([data-presentation-preset]),
-html.dark .slidev-layout[data-presentation-preset="default"],
-html.dark .slidev-layout[data-presentation-preset="zhubai"] {
-  --zhubai-paper: var(--zhubai-night);
-  --zhubai-ink: #efe9df;
-}
-
-.slidev-layout:is([data-presentation-preset="zhubai"], [data-presentation-preset="default"]) .slide-frame {
-  --presentation-cover-weight: 700;
+/* 朱白 · serif titles with vermilion accents on the spine, folio and chapter. */
+.slidev-layout[data-presentation-design="zhubai"],
+.slidev-layout[data-presentation-design="zhubai"] .slide-frame {
+  --presentation-font-heading: var(--presentation-font-serif);
+  --presentation-font-label: var(--presentation-font-serif);
+  --presentation-heading-letter-spacing: -0.015em;
   --presentation-toc-number: var(--presentation-signature);
+  --presentation-folio-ink: var(--presentation-signature);
+  --presentation-kicker-ink: var(--zhubai-zhu-deep);
+  --presentation-quote-accent: var(--presentation-signature);
+  --presentation-quote-line-height: 1.5;
+  --presentation-media-radius: 0;
+  --presentation-media-shadow: none;
+  --presentation-cover-inset-x: 3.5rem;
+  --presentation-cover-max-size: 6.25rem;
+  --presentation-cover-weight: 700;
+  --presentation-section-index-size: 10.5rem;
+  --presentation-section-index-color: var(--presentation-signature);
 }
 
-.slidev-layout.cover:is([data-presentation-preset="zhubai"], [data-presentation-preset="default"]) .slide-cover__eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+.slidev-layout.cover[data-presentation-design="zhubai"] .slide-cover__meta {
+  padding-bottom: 2rem;
+  border-top: 0;
 }
 
-.slidev-layout.cover:is([data-presentation-preset="zhubai"], [data-presentation-preset="default"]) .slide-cover__eyebrow::before {
-  flex: none;
-  width: 1.5rem;
-  height: 1.5px;
-  background: var(--presentation-signature);
-  content: "";
+.slidev-layout.cover[data-presentation-design="zhubai"] :is(.slide-cover__eyebrow, .slide-cover__spine) {
+  color: var(--zhubai-zhu-deep);
 }
 
-.slidev-layout:is(.default, .two-cols, .code, .references, .image-left, .image-right, .image-text, .figure, .toc, .center):is([data-presentation-preset="zhubai"], [data-presentation-preset="default"]) .slide-frame h1::after {
+.slidev-layout.cover[data-presentation-design="zhubai"] .slide-cover__spine {
+  border-inline-start: 0;
+  padding-inline-start: 0;
+  font-size: 1rem;
+  letter-spacing: 0.09em;
+}
+
+.slidev-layout.cover[data-presentation-design="zhubai"][data-presentation-cover-align="left"] .slide-cover__meta:not(.slide-cover__meta--collaboration) {
+  justify-self: start;
+  max-width: 100%;
+
+  & .slide-cover__authors + .slide-cover__date {
+    padding-inline-start: 1.75rem;
+    border-inline-start: 1px solid var(--presentation-border-strong);
+  }
+}
+
+.slidev-layout[data-presentation-design="zhubai"] :is(.slide-frame--default, .slide-frame--two-cols, .slide-frame--figure, .slide-frame--image-text, .slide-frame--code, .slide-frame--references, .slide-frame--toc, .slide-frame--center, .col-header) h1::after {
   display: block;
-  width: 2.5rem;
-  height: 1.5px;
-  margin-top: 0.4em;
+  width: 2rem;
+  height: 3px;
+  margin-top: 0.36em;
   background: var(--presentation-signature);
   content: "";
 }
 
-/* Center the signature beneath centered title blocks, including figure variants. */
-.slidev-layout:is(.center, .figure):is([data-presentation-preset="zhubai"], [data-presentation-preset="default"]) .slide-frame h1::after {
+.slidev-layout.center[data-presentation-design="zhubai"] h1::after {
   margin-inline: auto;
 }
 
-.slidev-layout:is([data-presentation-preset="zhubai"], [data-presentation-preset="default"]) .slide-layout-toc__number {
-  font-family: var(--presentation-font-serif);
-  font-variant-numeric: oldstyle-nums;
+.slidev-layout[data-presentation-design="zhubai"] :is(.slide-frame__content, .col-left, .col-right) > ul > li::marker {
+  color: var(--presentation-signature);
 }
 
-/* Match the base H1 gap (0.55em) where shared.css otherwise uses 0.82em.
-   Center, figure and image-text inherit the base rhythm, including terminal-child
-   spacing. Two-cols keeps 0.5em; TOC combines its own 0.05em margin with grid gap. */
-.slidev-layout:is(.default, .code, .references, .image-left, .image-right):is([data-presentation-preset="zhubai"], [data-presentation-preset="default"]) .slide-frame h1 {
-  margin-bottom: 0.55em;
+.slidev-layout[data-presentation-design="zhubai"] .presentation-callout[data-callout-family="info"] {
+  border-color: var(--presentation-signature);
 }
 
-/* Editorial paper: Song-style titles and quotations over a clear sans body. */
-.slidev-layout[data-presentation-preset="zhubai"],
-.slidev-layout[data-presentation-preset="zhubai"] .slide-frame {
-  --presentation-font-display: var(--presentation-font-serif);
-  --presentation-font-heading: var(--presentation-font-serif);
-  --presentation-heading-weight: 600;
-  --presentation-heading-letter-spacing: -0.025em;
-  --presentation-body-line-height: 1.55;
-  --presentation-quote-line-height: 1.5;
-  --presentation-quote-accent: var(--presentation-signature);
-  --presentation-table-header-bg: transparent;
+.slidev-layout[data-presentation-design="zhubai"] .slide-layout-section__folio:has(.slide-layout-section__index) {
+  padding-right: 2.75rem;
+  border-right: 1px solid var(--presentation-border-strong);
 }
 
-.slidev-layout[data-presentation-native="two-cols-header"][data-presentation-preset="zhubai"] .col-header h1::after {
-  display: block;
-  width: 2.5rem;
-  height: 1.5px;
-  margin-top: 0.4em;
-  background: var(--presentation-signature);
-  content: "";
+.slidev-layout[data-presentation-design="zhubai"] .slide-layout-section__index + .slide-layout-section__seal {
+  right: 2.5rem;
 }
 
-/* Ruled and monochrome tables keep their paper surface in both modes. */
-html.dark .slidev-layout[data-presentation-preset="zhubai"],
-html.dark .slidev-layout[data-presentation-preset="zhubai"] .slide-frame {
-  --presentation-table-header-bg: transparent;
+.slidev-layout[data-presentation-design="zhubai"] .slide-layout-section__kicker {
+  color: var(--zhubai-zhu-deep);
 }
 
-/* The outer margin carries the series title like a book binding. */
-.slidev-layout.cover[data-presentation-preset="zhubai"] .slide-frame {
-  --presentation-cover-size: 4.75rem;
-  --presentation-cover-inset-x: 3.5rem;
-  --presentation-spine-accent: var(--presentation-signature);
-}
-
-.slidev-layout.cover[data-presentation-preset="zhubai"] .slide-cover__meta {
-  border-top: 0;
-  padding-bottom: 1.75rem;
+.slidev-layout[data-presentation-design="zhubai"] .slide-frame__page {
+  font-size: 1rem;
 }

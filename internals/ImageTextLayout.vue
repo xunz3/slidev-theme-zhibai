@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, useAttrs } from 'vue'
-import type { CSSProperties } from 'vue'
+import type { CSSProperties, VNode } from 'vue'
 import Figure from '../components/Figure.vue'
 import SlideFrame from '../components/SlideFrame.vue'
 import {
@@ -29,6 +29,8 @@ const props = withDefaults(defineProps<{
   chrome: undefined,
 })
 
+// Keep the component type stable across slide updates and click steps.
+const Narrative = ({ nodes }: { nodes: VNode[] }) => nodes
 const attrs = useAttrs()
 const image = computed(() => normalizeMediaSource(props.image))
 const backgroundSize = computed(() => (
@@ -65,32 +67,35 @@ const layoutStyle = computed<CSSProperties>(() => ({
     :chrome="props.chrome"
     variant="image-text"
   >
-    <div
-      class="presentation-image-text"
-      :class="[
-        `presentation-image-text--${props.orientation}`,
-        { 'presentation-image-text--narrative-only': !image },
-      ]"
-      :data-background-size="backgroundSize"
-      :data-media-position="imagePosition"
-      :data-media-ratio="mediaRatio"
-      :data-orientation="props.orientation"
-      :style="layoutStyle"
-    >
-      <div class="presentation-image-text__narrative">
-        <slot />
+    <slot />
+    <template #columns="{ body }">
+      <div
+        class="presentation-image-text"
+        :class="[
+          `presentation-image-text--${props.orientation}`,
+          { 'presentation-image-text--narrative-only': !image },
+        ]"
+        :data-background-size="backgroundSize"
+        :data-media-position="imagePosition"
+        :data-media-ratio="mediaRatio"
+        :data-orientation="props.orientation"
+        :style="layoutStyle"
+      >
+        <div class="presentation-image-text__narrative">
+          <Narrative :nodes="body" />
+        </div>
+        <Figure
+          v-if="image"
+          class="presentation-image-text__figure"
+          :src="image"
+          :alt="props.imageAlt"
+          :caption="props.caption"
+          :fit="fit"
+          :image-position="imagePosition"
+          :data-media-rendering="customBackgroundSize ? 'background' : 'image'"
+          :style="mediaStyle"
+        />
       </div>
-      <Figure
-        v-if="image"
-        class="presentation-image-text__figure"
-        :src="image"
-        :alt="props.imageAlt"
-        :caption="props.caption"
-        :fit="fit"
-        :image-position="imagePosition"
-        :data-media-rendering="customBackgroundSize ? 'background' : 'image'"
-        :style="mediaStyle"
-      />
-    </div>
+    </template>
   </SlideFrame>
 </template>

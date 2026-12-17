@@ -28,9 +28,9 @@
   --presentation-footer-line-height: 1.5;
   --presentation-two-cols-gap: 2rem;
   --presentation-content-gap: 1rem;
-  --presentation-body-size: var(--presentation-size-18);
-  --presentation-lead-size: 1.375rem;
-  --presentation-metric-size: 7.5rem;
+  --presentation-body-size: 1.1875rem;
+  --presentation-lead-size: 1.4375rem;
+  --presentation-metric-size: 10rem;
   --presentation-body-line-height: 1.55;
   --presentation-heading-scale: 1;
   --presentation-heading-weight: 600;
@@ -41,17 +41,16 @@
   --presentation-local-title-weight: 600;
   --presentation-local-title-letter-spacing: -0.01em;
   --presentation-local-title-line-height: 1.2;
-  --presentation-list-spacing: 0.28em;
-  --presentation-table-size: var(--presentation-size-16);
-  --presentation-chrome-size: var(--presentation-size-12);
+  --presentation-list-spacing: 0.36em;
+  --presentation-table-size: 1.0625rem;
+  --presentation-chrome-size: 0.8125rem;
   --presentation-caption-size: var(--presentation-size-14);
-  --presentation-footnote-size: var(--presentation-size-12);
+  --presentation-footnote-size: 0.8125rem;
 
   --presentation-table-header-bg: transparent;
   --presentation-table-rule-color: var(--presentation-border-strong);
   --presentation-table-row-alt-bg: transparent;
   --presentation-code-bg: var(--presentation-bg-muted);
-  --presentation-code-border: transparent;
   --presentation-code-size: 0.875rem;
   --presentation-code-line-height: 1.55;
   --presentation-inline-code-bg: color-mix(in srgb, var(--presentation-accent) 8%, var(--presentation-bg));
@@ -64,9 +63,7 @@
   --presentation-blockquote-text: var(--presentation-text-muted);
   --presentation-blockquote-font-style: normal;
   --presentation-callout-bg: transparent;
-  --presentation-callout-border: transparent;
   --presentation-callout-radius: 0;
-  --presentation-callout-shadow: none;
 
   --presentation-family-neutral: color-mix(in srgb, var(--presentation-text-muted) 70%, var(--presentation-text));
   --presentation-family-info: color-mix(in srgb, var(--presentation-accent) 82%, var(--presentation-text));
@@ -83,23 +80,16 @@
   --presentation-family-question-surface: color-mix(in srgb, var(--presentation-family-question) 6%, transparent);
   --presentation-family-quotation-surface: color-mix(in srgb, var(--presentation-family-quotation) 6%, transparent);
 
-  --presentation-warning-bg: color-mix(in srgb, var(--presentation-family-caution) 8%, transparent);
-  --presentation-warning-border: var(--presentation-family-caution);
-  --presentation-warning-text: color-mix(in srgb, var(--presentation-family-caution) 78%, var(--presentation-text));
   --presentation-caption-font-style: normal;
   --presentation-caption-letter-spacing: 0;
   --presentation-media-max-height: 52vh;
   --presentation-media-radius: 8px;
   --presentation-media-shadow: var(--presentation-shadow-1);
-  --presentation-media-viewport-bg: var(--presentation-bg-elevated);
   --presentation-media-viewport-height: clamp(8.5rem, 32vh, 17rem);
   --presentation-media-fit: contain;
   --presentation-media-position: center;
   --presentation-media-fallback-border: var(--presentation-border-strong);
   --presentation-media-fallback-text: var(--presentation-text);
-  --presentation-author-card-bg: transparent;
-  --presentation-author-card-border: transparent;
-  --presentation-author-card-shadow: none;
   --presentation-authors-margin: 0.5rem 0;
   --presentation-authors-gap: 1rem;
   --presentation-closing-gap: 0.8rem;
@@ -120,7 +110,7 @@
   --presentation-citation-size: var(--presentation-quote-size);
   --presentation-citation-padding: 0.75rem 1rem 0.65rem 2.5rem;
   --presentation-citation-align: start;
-  --presentation-reference-size: var(--presentation-size-14);
+  --presentation-reference-size: var(--presentation-size-16);
 
   --presentation-font-sans: var(--presentation-resolved-sans, "Source Sans 3", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif);
   --presentation-font-serif: var(--presentation-resolved-serif, "Source Serif 4", "Noto Serif SC", ui-serif, Georgia, serif);
@@ -133,24 +123,23 @@
   --presentation-font-quote-cjk: var(--presentation-font-quote);
   --presentation-font-heading: var(--presentation-font-sans);
 
+  --presentation-cover-inset-x: var(--presentation-slide-inset);
   --presentation-cover-padding: 2.5rem var(--presentation-slide-inset) 2rem;
-  --presentation-cover-padding-mobile: 2rem 1.5rem 1.25rem;
   --presentation-cover-size: var(--presentation-size-64);
-  --presentation-cover-long-size: 3.125rem;
+  --presentation-cover-long-size: 2.875rem;
   --presentation-cover-dense-size: 2.375rem;
-  --presentation-cover-leading: 1.06;
+  --presentation-cover-leading: 1.14;
   --presentation-cover-weight: 600;
-  --presentation-cover-measure: 18ch;
-  --presentation-cover-width: 74rem;
+  --presentation-cover-measure: 100%;
   --presentation-section-size: 3.5rem;
   --presentation-section-index-size: 9rem;
   --presentation-closing-size: var(--presentation-size-64);
   --presentation-closing-weight: 600;
   --presentation-closing-tracking: -0.015em;
-  --presentation-motion-duration: 520ms;
+  --presentation-motion-duration: 400ms;
   --presentation-motion-easing: cubic-bezier(0.22, 1, 0.36, 1);
   --presentation-motion-stagger: 40ms;
-  --presentation-motion-rise: 16px;
+  --presentation-motion-rise: 8px;
   --presentation-motion-seal-duration: 260ms;
   --presentation-motion-seal-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
   --presentation-shadow-1: 0 1px 2px rgb(35 32 25 / 4%), 0 8px 24px rgb(35 32 25 / 6%);

@@ -1,10 +1,15 @@
-export const PRESENTATION_PRESETS = Object.freeze([
-  'zhubai',
-  'qingdai',
-  'songmo',
-  'ucas',
-  'ict',
-] as const)
+// Public preset IDs remain stable. Institutions inherit a composition and add
+// their own wordmark and palette without introducing a second author setting.
+const presetDesigns = Object.freeze({
+  zhubai: 'zhubai',
+  qingdai: 'qingdai',
+  songmo: 'songmo',
+  ucas: 'qingdai',
+  ict: 'songmo',
+} as const)
+
+export type PresentationPreset = keyof typeof presetDesigns
+export const PRESENTATION_PRESETS = Object.freeze(Object.keys(presetDesigns) as PresentationPreset[])
 
 export const PRESENTATION_CHROME_VALUES = Object.freeze([
   'auto',
@@ -35,7 +40,6 @@ export const FRAME_VARIANTS = Object.freeze([
 
 type TupleValue<T extends readonly unknown[]> = T[number]
 
-export type PresentationPreset = TupleValue<typeof PRESENTATION_PRESETS>
 export type PresentationChrome = TupleValue<typeof PRESENTATION_CHROME_VALUES>
 export type PresentationCoverAlign = TupleValue<typeof PRESENTATION_COVER_ALIGN_VALUES>
 export type FrameVariant = TupleValue<typeof FRAME_VARIANTS>
@@ -53,6 +57,7 @@ export type DeckPresentationState = Readonly<{
 
 export type ResolvedPresentationState = DeckPresentationState & Readonly<{
   variant: FrameVariant
+  design: (typeof presetDesigns)[PresentationPreset]
   showChrome: boolean
   showFooter: boolean
 }>
@@ -319,6 +324,15 @@ export const resolveDeckPresentation = (
   ) as unknown as DeckPresentationState)
 }
 
+// Theme and native layouts use identical copy, including an explicit opt-out.
+export const resolveFooterLabel = (
+  deck: Readonly<Record<string, unknown>>,
+  slide: Readonly<Record<string, unknown>>,
+): string => {
+  const value = slide.footer ?? deck.footer ?? deck.title ?? ''
+  return value === false ? '' : String(value).trim()
+}
+
 export const deriveChromeVisibility = (
   chrome: PresentationChrome,
   variant: FrameVariant,
@@ -358,26 +372,16 @@ export const resolvePresentation = (
       supportsColor,
     ),
   ])) as unknown as DeckPresentationState
-  const {
-    accent,
-    chrome,
-    coverAlign,
-    pageNumber,
-    preset,
-    seal,
-  } = resolved
+  const { preset, coverAlign, chrome } = resolved
+  const design = presetDesigns[preset]
   const showChrome = deriveChromeVisibility(chrome, variant)
 
   return Object.freeze({
-    preset,
-    density: resolved.density,
+    ...resolved,
+    design,
     coverAlign: coverAlign === 'auto'
-      ? (preset === 'qingdai' || preset === 'ucas' ? 'center' : 'left')
+      ? (design === 'qingdai' ? 'center' : 'left')
       : coverAlign,
-    chrome,
-    pageNumber,
-    accent,
-    seal,
     variant,
     showChrome,
     showFooter: showChrome,

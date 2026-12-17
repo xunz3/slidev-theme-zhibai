@@ -1,21 +1,19 @@
 ---
 theme: zhibai
 layout: cover
-title: 置信度，能否经受分布变化？
-subtitle: 研究问题、受控实验与结论边界。
+lang: zh-CN
+title: 数据变了，置信度还可靠吗？
+subtitle: 固定模型，比较两组测试数据上的排序与校准
 eyebrow: Research colloquium · 研究报告
 date: 2026 · 秋
-lang: zh-CN
-footer: 置信度与校准 · 研究报告模板
+footer: 置信度与校准 · 示例数据
 authors:
-  - name: 你的名字
-    institution: 你的研究组
+  - name: 陈一
+    institution: 系统研究组
 themeConfig:
   presentation:
-    preset: ucas
+    preset: zhubai
 ---
-
-示例数据用于演示。使用时替换作者、研究背景、结果与参考文献。
 
 ---
 layout: toc
@@ -32,60 +30,59 @@ sections:
 
 ---
 layout: section
-index: 01
-kicker: Research question
+kicker: 研究问题 · Research question
 ---
 
-# 排序可靠，是否代表概率可靠？
+# 排序准确，概率就可靠吗？
 
-把区分能力与校准能力分开检验。
+我们猜测，测试数据的分布变化后，模型仍能区分样本，但置信度会偏离实际正确率。
 
 ---
 layout: default
 kicker: 方法 · Calibration
 ---
 
-# 以可靠性，而非排名为目标
+# 置信度与正确率相差多少？
 
-令 $B_m$ 表示第 $m$ 个置信度区间：
+把预测按置信度分成 $M$ 组。对每个非空组 $B_m$，计算正确率与平均置信度的绝对差，再按样本占比加权。[^ece]
 
 $$
 \operatorname{ECE}=\sum_{m=1}^{M}\frac{|B_m|}{n}
 \left|\operatorname{acc}(B_m)-\operatorname{conf}(B_m)\right|
 $$
 
-误差应连同分箱方式、样本量和不确定性一起报告。[^ece]
+固定模型和分箱规则，在原分布与变化后的分布上各测试 12 个批次。
 
-[^ece]: Guo et al. (2017), On Calibration of Modern Neural Networks. 该公式用于展示公式与脚注排版。
+[^ece]: 预期校准误差（ECE）的定义见 Guo 等（2017），文末附原文。
 
 ---
 layout: two-cols-header
-columnRatio: 0.6
+columnRatio: 0.54
 presentation:
   density: compact
 ---
 
-# 结果：区分能力与校准发生分离
+# 排序指标略降，校准误差增至三倍
 
 ::left::
 
-| 指标 | 域内 | 分布变化 |
+| 指标 | 原分布 | 变化后 |
 | --- | ---: | ---: |
-| AUROC | .91 | .88 |
-| ECE | .03 | .09 |
-| 90% 覆盖率 | .89 | .73 |
+| AUROC | 0.91 | 0.88 |
+| ECE | 0.03 | 0.09 |
+| 90% 区间覆盖率 | 89% | 73% |
 
-示例值 · 相同测试预算。
+两组均为示例数据，使用相同的测试预算。
 
 ::right::
 
-## 解释
+## 怎样读这组数？
 
-排名仍然有用，置信度却变得不可靠。
+AUROC 下降 0.03。与此同时，置信度与实际正确率之间的平均绝对差从 3 个百分点升至 9 个百分点。
 
-<Callout type="note" title="独立评估校准">
+<Callout type="note" title="还要看分组结果">
 
-单独报告 AUROC 无法支撑概率可靠性的结论。
+ECE 取了绝对值，无法告诉我们模型究竟偏自信还是偏保守。
 
 </Callout>
 
@@ -96,13 +93,13 @@ presentation:
   density: spacious
 ---
 
-# 一次实验，可以支持多大的结论？
+# 这次实验能说明什么？
 
-- **成立条件：**固定模型、受控变化、相同预算。
-- **尚未覆盖：**自然漂移、类别增减、不同分箱数。
-- **下一步：**重复实验，并报告置信区间。
+在这组数据和分箱条件下，单看 AUROC 会漏掉校准误差的变化。
 
-用条件限定结论，保留可复核的证据。
+- 改变分箱数后，误差还会增至三倍吗？
+- 如果类别比例也改变，结论是否成立？
+- 在不同批次上，估计值波动多大？
 
 ---
 layout: references
@@ -110,14 +107,14 @@ layout: references
 
 # 参考文献
 
-1. Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017). *On Calibration of Modern Neural Networks*. ICML. [原论文](https://proceedings.mlr.press/v70/guo17a.html).
+1. Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017). *On Calibration of Modern Neural Networks*. ICML. [原论文](https://proceedings.mlr.press/v70/guo17a.html)
 
-参考文献为作者维护的普通 Markdown；此布局负责排版，不会自动生成引用。
+本文借用论文中的校准误差定义。表中数字为演示构造，与论文的实验结果无关。
 
 ---
 layout: end
 ---
 
-# 置信度，需要上下文
+# 排序与校准，分开检验
 
-让证据、条件和结论一起被记住。
+更换测试数据后，重新检查置信度与实际正确率是否一致。

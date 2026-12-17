@@ -1,84 +1,89 @@
 ---
 theme: ./
 layout: cover
-title: Evidence Begins with a Question
-subtitle: A quiet structure for ideas that deserve to be understood.
-eyebrow: Zhibai / field notes
-date: September 2026
-footer: slidev-theme-zhibai · Theme example
+lang: zh-CN
+title: 置信度可靠吗？
+subtitle: 数据变了，模型还能兑现它的承诺吗？
+eyebrow: 研究笔记 · Field notes
+date: 2026 · 秋
+footer: 置信度与校准 · 示例数据
 authors:
-  - name: Zhibai
-    institution: A Slidev theme for clear thinking
+  - name: 陈一
+    institution: 系统研究组
 themeConfig:
   presentation:
     preset: zhubai
     seal: 知白
 ---
 
-Make the question visible. Give each result a reason to be here.
-
-::visual::
-
-<div data-visual-slot="question-method-evidence">
-  <svg viewBox="0 0 720 220" role="img" aria-label="A clear argument connects a question to a method and then to evidence.">
-    <path d="M174 110h122m128 0h122" fill="none" stroke="currentColor" stroke-width="2" />
-    <path d="M287 101l9 9-9 9M537 101l9 9-9 9" fill="none" stroke="currentColor" stroke-width="2" />
-    <g fill="none" stroke="currentColor" stroke-width="2">
-      <circle cx="110" cy="110" r="64" />
-      <circle cx="360" cy="110" r="64" />
-      <circle cx="610" cy="110" r="64" />
-    </g>
-    <g fill="currentColor" font-family="system-ui, sans-serif" style="font-size:20px" text-anchor="middle">
-      <text x="110" y="116">Question</text>
-      <text x="360" y="116">Method</text>
-      <text x="610" y="116">Evidence</text>
-    </g>
-  </svg>
-</div>
-
 ---
 layout: section
-kicker: Research practice
+kicker: 研究问题 · Research question
 ---
 
-# Keep the question in view.
+# 排序准确，概率就可靠吗？
 
-The audience should be able to trace every result back to the claim it supports.
+把模型的分数和实际发生的频率放在一起看。
+
+---
+layout: default
+kicker: 方法 · Calibration
+---
+
+# 一百次预测里，多少次会成真？
+
+如果模型的置信度校准得好，标为 **80%** 的预测，每一百次中应该有约八十次正确。
+
+- 按置信度区间对预测分组。
+- 分别计算各组的平均置信度和实际正确率。
+- 用各组的样本占比加权，汇总两者差值的绝对值。
+
+<Callout type="note" title="预期校准误差（ECE）">
+
+在同一套分组规则下，数值越小，预测的置信度与实际正确率越接近。
+
+</Callout>
 
 ---
 layout: two-cols
-title: Measure what matters
-subtitle: Separate predictive quality from confidence quality.
+columnRatio: 0.48
 ---
 
-# Define the decision boundary
+# 分布变化之后
 
-Use held-out data to test whether confidence stays useful after a distribution shift.
+排序能力略降，校准误差却增至原来的三倍。
 
-<Callout type="note" title="Evaluation rule">
+<Callout type="warning" title="读表时注意">
 
-Report discrimination, calibration, and coverage on the same held-out batches.
+AUROC 衡量排序能力，无法直接反映概率偏差。
 
 </Callout>
 
 ::right::
 
-# Example results
+# 两组测试结果
 
-| Condition | AUROC | ECE | 90% coverage |
+| 测试集 | AUROC | ECE | 90% 区间覆盖率 |
 | --- | ---: | ---: | ---: |
-| In-domain | .91 | .03 | .89 |
-| Shifted | .88 | .09 | .73 |
+| 原分布 | 0.91 | 0.03 | 89% |
+| 变化后 | 0.88 | 0.09 | 73% |
 
-Illustrative values · 12 batches
+每组 12 个测试批次。
+
+---
+layout: fact
+---
+
+# 73%
+
+标称 90% 的预测区间，在分布变化后只覆盖了 73% 的真实值。
 
 ---
 layout: code
-title: Make the rule inspectable
-subtitle: Keep the operating boundary close to the result.
+kicker: 复核 · Review
 ---
 
-# A simple review rule
+# 哪些批次需要人工复核？
 
 ```ts
 const needsReview =
@@ -89,41 +94,36 @@ if (needsReview) {
 }
 ```
 
-Choose thresholds on validation data. Report performance on held-out test batches.
+阈值仅供演示。实际使用时，先在验证集上选定阈值，再用独立测试集评估。
 
 ---
 layout: two-cols
-title: An auditable workflow
-subtitle: One claim, one protocol, one evidence record.
 ---
 
-# Steps
+# 从发现到复核
 
 <Steps>
 
-<ol>
-  <li><strong>Define</strong> the target decision.</li>
-  <li><strong>Measure</strong> quality and calibration together.</li>
-  <li><strong>Record</strong> the limits and owners.</li>
-</ol>
+1. **记录**分布变化和样本量。
+2. **比较**排序、校准与覆盖率。
+3. **复核**超出阈值的批次。
 
 </Steps>
 
 ::right::
 
-# Slidev-native building blocks
+# 留下复现线索
 
-<Callout type="tip" title="Use the same structure">
+<Callout type="tip" title="保存同一份评估协议">
 
-Layouts, callouts, figures, and author details share one visual system.
+一并记录分箱方式、阈值来源和测试时间窗。
 
 </Callout>
 
-<Tag>research</Tag> <Tag>evidence</Tag> <Badge tone="positive" marker>ready to review</Badge>
+<Tag>校准</Tag> <Tag>覆盖率</Tag> <Badge marker>待复核</Badge>
 
 ---
 layout: end
-title: State the boundary.
 ---
 
-# Give the evidence room to speak.
+# 让每个概率，都有证据。

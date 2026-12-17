@@ -1,12 +1,12 @@
 ---
-theme: ../
+theme: zhibai
 layout: cover
 title: 让证据清晰可见
-subtitle: 从一个问题出发，把方法、结果与边界讲清楚。
+subtitle: 用一次检索实验，比较覆盖率与响应时间
 eyebrow: 研究笔记 · Evidence in context
 date: 2026 · 秋
 lang: zh-CN
-footer: 研究笔记 · 示例数据
+footer: 检索实验 · 示例数据
 authors:
   - name: 陈一
     institution: 系统研究组
@@ -15,492 +15,93 @@ themeConfig:
     preset: zhubai
 ---
 
-同一份内容，五种有完整排版规则的视觉身份。
-
 ---
 layout: section
-kicker: 01 · 问题与方法
-index: 01
-presentation:
-  preset: zhubai
+kicker: 问题与方法
 ---
 
-# 先提出一个好问题
+# 多等 6 毫秒，能得到什么？
 
-再让每张图、每个实验和每段结论回应它。
+在同一组查询上，比较两种检索方法。
 
 ---
 layout: default
 kicker: 问题 · Research question
-presentation:
-  preset: zhubai
 ---
 
-# 结果，需要怎样的上下文？
+# 怎样比较两种检索方法？
 
-一个可信的结论，需要读者同时看见**方法、证据与适用范围**。
+每条查询都有一份标注答案。我们关心的是**能找到多少答案，要等多久**。
 
-- 用同一个评估预算比较方法。
-- 同时报告平均值与不确定性。
-- 为图表保留单位、样本量和来源。[^source]
+- 两种方法都使用同一批 100 条查询。
+- 每次检索最多返回 10 条结果。
+- 记录命中答案的查询数和平均响应时间。[^source]
 
-<Callout type="note" title="把条件写在结论旁边">
+<Callout type="note" title="怎样算命中？">
 
-这组数据用于展示排版，不构成实测结果。
+只要返回结果中含有标注答案，这条查询就算命中一次。
 
 </Callout>
 
-[^source]: 示例数据 · 固定预算、相同任务，供视觉对照使用。
+[^source]: 以下数字均为示例。响应时间从收到查询开始，直到返回最后一条结果。
 
 ---
 layout: two-cols-header
 columnRatio: 0.6
-presentation:
-  preset: zhubai
 ---
 
-# 方法与结果，放在同一页
+# 检索预算相同，覆盖率相差 16 个百分点
 
 ::left::
 
-<svg viewBox="0 0 560 245" role="img" aria-label="示意图：增加证据预算后，覆盖率先提升，再逐渐趋于稳定。">
-<path d="M50 20v175h475" fill="none" stroke="currentColor" opacity=".4" />
-<path d="M50 170C140 110 245 58 525 42" fill="none" stroke="var(--presentation-chart-1)" stroke-width="4" />
-<path d="M50 172C200 160 345 126 525 95" fill="none" stroke="var(--presentation-chart-2)" stroke-width="3" stroke-dasharray="8 6" />
-<text x="50" y="225" fill="currentColor" style="font-size:17px">少量证据</text>
-<text x="428" y="225" fill="currentColor" style="font-size:17px">完整证据</text>
+<svg viewBox="0 0 540 265" role="img" aria-label="每次最多返回 10 条结果时，100 条查询中新方法命中 89 条，基线命中 73 条。">
+  <g fill="none" stroke="currentColor" opacity=".35">
+    <path d="M65 20V220H460" />
+    <path d="M65 20H460M65 120H460" stroke-dasharray="3 5" />
+  </g>
+  <g fill="currentColor" style="font-size: 18px" text-anchor="end">
+    <text x="54" y="26">100%</text>
+    <text x="54" y="126">50%</text>
+    <text x="54" y="226">0%</text>
+    <text x="460" y="250">返回 10 条</text>
+    <text x="65" y="250" text-anchor="start">返回 1 条</text>
+  </g>
+  <g fill="none" stroke-width="4">
+    <path d="M65 182L153 126L240 88L328 60L460 42" stroke="var(--presentation-chart-1)" />
+    <path d="M65 190L153 154L240 116L328 94L460 74" stroke="var(--presentation-chart-2)" stroke-dasharray="8 6" />
+  </g>
+  <g fill="currentColor" style="font-size: 20px; font-weight: 600">
+    <text x="474" y="48">89%</text>
+    <text x="474" y="80">73%</text>
+  </g>
 </svg>
 
-实线：完整方法　虚线：基线 · 示意曲线
+实线为新方法，虚线为基线。
 
 ::right::
 
-| 方法 | 覆盖率 | 延迟 |
+| 方法 | 覆盖率 | 平均耗时 |
 | --- | ---: | ---: |
 | 基线 | 73% | 28 ms |
-| 完整方法 | 89% | 34 ms |
+| 新方法 | 89% | 34 ms |
 
-保留 6 ms 的代价，才能完整解释 16 个百分点的提升。
+平均多等 6 毫秒，100 条查询中多命中 16 条。
 
 ::bottom::
 
-示例数据 · 覆盖率与代价必须同时报告。
+表中列出检索上限为 10 条时的结果。
 
 ---
 layout: quote
 author: 研究笔记
-presentation:
-  preset: zhubai
 ---
 
-> 让读者知道结论从哪里来，也知道它到哪里为止。
+> 多等 6 毫秒值不值得，取决于一次漏检会让人多花多少时间。
 
 ---
 layout: fact
-presentation:
-  preset: zhubai
 ---
 
 # 89%
 
-给数字一个清楚的分母与条件。
-
----
-layout: cover
-title: 让证据清晰可见
-subtitle: 从一个问题出发，把方法、结果与边界讲清楚。
-eyebrow: 研究笔记 · Evidence in context
-date: 2026 · 秋
-presentation:
-  preset: qingdai
----
-
-同一份内容，五种有完整排版规则的视觉身份。
-
----
-layout: section
-kicker: 01 · 问题与方法
-index: 01
-presentation:
-  preset: qingdai
----
-
-# 先提出一个好问题
-
-再让每张图、每个实验和每段结论回应它。
-
----
-layout: default
-kicker: 问题 · Research question
-presentation:
-  preset: qingdai
----
-
-# 结果，需要怎样的上下文？
-
-一个可信的结论，需要读者同时看见**方法、证据与适用范围**。
-
-- 用同一个评估预算比较方法。
-- 同时报告平均值与不确定性。
-- 为图表保留单位、样本量和来源。[^source]
-
-<Callout type="note" title="把条件写在结论旁边">
-
-这组数据用于展示排版，不构成实测结果。
-
-</Callout>
-
-[^source]: 示例数据 · 固定预算、相同任务，供视觉对照使用。
-
----
-layout: two-cols-header
-columnRatio: 0.6
-presentation:
-  preset: qingdai
----
-
-# 方法与结果，放在同一页
-
-::left::
-
-<svg viewBox="0 0 560 245" role="img" aria-label="示意图：增加证据预算后，覆盖率先提升，再逐渐趋于稳定。">
-<path d="M50 20v175h475" fill="none" stroke="currentColor" opacity=".4" />
-<path d="M50 170C140 110 245 58 525 42" fill="none" stroke="var(--presentation-chart-1)" stroke-width="4" />
-<path d="M50 172C200 160 345 126 525 95" fill="none" stroke="var(--presentation-chart-2)" stroke-width="3" stroke-dasharray="8 6" />
-<text x="50" y="225" fill="currentColor" style="font-size:17px">少量证据</text>
-<text x="428" y="225" fill="currentColor" style="font-size:17px">完整证据</text>
-</svg>
-
-实线：完整方法　虚线：基线 · 示意曲线
-
-::right::
-
-| 方法 | 覆盖率 | 延迟 |
-| --- | ---: | ---: |
-| 基线 | 73% | 28 ms |
-| 完整方法 | 89% | 34 ms |
-
-保留 6 ms 的代价，才能完整解释 16 个百分点的提升。
-
-::bottom::
-
-示例数据 · 覆盖率与代价必须同时报告。
-
----
-layout: quote
-author: 研究笔记
-presentation:
-  preset: qingdai
----
-
-> 让读者知道结论从哪里来，也知道它到哪里为止。
-
----
-layout: fact
-presentation:
-  preset: qingdai
----
-
-# 89%
-
-给数字一个清楚的分母与条件。
-
----
-layout: cover
-title: 让证据清晰可见
-subtitle: 从一个问题出发，把方法、结果与边界讲清楚。
-eyebrow: 研究笔记 · Evidence in context
-date: 2026 · 秋
-presentation:
-  preset: songmo
----
-
-同一份内容，五种有完整排版规则的视觉身份。
-
----
-layout: section
-kicker: 01 · 问题与方法
-index: 01
-presentation:
-  preset: songmo
----
-
-# 先提出一个好问题
-
-再让每张图、每个实验和每段结论回应它。
-
----
-layout: default
-kicker: 问题 · Research question
-presentation:
-  preset: songmo
----
-
-# 结果，需要怎样的上下文？
-
-一个可信的结论，需要读者同时看见**方法、证据与适用范围**。
-
-- 用同一个评估预算比较方法。
-- 同时报告平均值与不确定性。
-- 为图表保留单位、样本量和来源。[^source]
-
-<Callout type="note" title="把条件写在结论旁边">
-
-这组数据用于展示排版，不构成实测结果。
-
-</Callout>
-
-[^source]: 示例数据 · 固定预算、相同任务，供视觉对照使用。
-
----
-layout: two-cols-header
-columnRatio: 0.6
-presentation:
-  preset: songmo
----
-
-# 方法与结果，放在同一页
-
-::left::
-
-<svg viewBox="0 0 560 245" role="img" aria-label="示意图：增加证据预算后，覆盖率先提升，再逐渐趋于稳定。">
-<path d="M50 20v175h475" fill="none" stroke="currentColor" opacity=".4" />
-<path d="M50 170C140 110 245 58 525 42" fill="none" stroke="var(--presentation-chart-1)" stroke-width="4" />
-<path d="M50 172C200 160 345 126 525 95" fill="none" stroke="var(--presentation-chart-2)" stroke-width="3" stroke-dasharray="8 6" />
-<text x="50" y="225" fill="currentColor" style="font-size:17px">少量证据</text>
-<text x="428" y="225" fill="currentColor" style="font-size:17px">完整证据</text>
-</svg>
-
-实线：完整方法　虚线：基线 · 示意曲线
-
-::right::
-
-| 方法 | 覆盖率 | 延迟 |
-| --- | ---: | ---: |
-| 基线 | 73% | 28 ms |
-| 完整方法 | 89% | 34 ms |
-
-保留 6 ms 的代价，才能完整解释 16 个百分点的提升。
-
-::bottom::
-
-示例数据 · 覆盖率与代价必须同时报告。
-
----
-layout: quote
-author: 研究笔记
-presentation:
-  preset: songmo
----
-
-> 让读者知道结论从哪里来，也知道它到哪里为止。
-
----
-layout: fact
-presentation:
-  preset: songmo
----
-
-# 89%
-
-给数字一个清楚的分母与条件。
-
----
-layout: cover
-title: 让证据清晰可见
-subtitle: 从一个问题出发，把方法、结果与边界讲清楚。
-eyebrow: 研究笔记 · Evidence in context
-date: 2026 · 秋
-presentation:
-  preset: ucas
----
-
-同一份内容，五种有完整排版规则的视觉身份。
-
----
-layout: section
-kicker: 01 · 问题与方法
-index: 01
-presentation:
-  preset: ucas
----
-
-# 先提出一个好问题
-
-再让每张图、每个实验和每段结论回应它。
-
----
-layout: default
-kicker: 问题 · Research question
-presentation:
-  preset: ucas
----
-
-# 结果，需要怎样的上下文？
-
-一个可信的结论，需要读者同时看见**方法、证据与适用范围**。
-
-- 用同一个评估预算比较方法。
-- 同时报告平均值与不确定性。
-- 为图表保留单位、样本量和来源。[^source]
-
-<Callout type="note" title="把条件写在结论旁边">
-
-这组数据用于展示排版，不构成实测结果。
-
-</Callout>
-
-[^source]: 示例数据 · 固定预算、相同任务，供视觉对照使用。
-
----
-layout: two-cols-header
-columnRatio: 0.6
-presentation:
-  preset: ucas
----
-
-# 方法与结果，放在同一页
-
-::left::
-
-<svg viewBox="0 0 560 245" role="img" aria-label="示意图：增加证据预算后，覆盖率先提升，再逐渐趋于稳定。">
-<path d="M50 20v175h475" fill="none" stroke="currentColor" opacity=".4" />
-<path d="M50 170C140 110 245 58 525 42" fill="none" stroke="var(--presentation-chart-1)" stroke-width="4" />
-<path d="M50 172C200 160 345 126 525 95" fill="none" stroke="var(--presentation-chart-2)" stroke-width="3" stroke-dasharray="8 6" />
-<text x="50" y="225" fill="currentColor" style="font-size:17px">少量证据</text>
-<text x="428" y="225" fill="currentColor" style="font-size:17px">完整证据</text>
-</svg>
-
-实线：完整方法　虚线：基线 · 示意曲线
-
-::right::
-
-| 方法 | 覆盖率 | 延迟 |
-| --- | ---: | ---: |
-| 基线 | 73% | 28 ms |
-| 完整方法 | 89% | 34 ms |
-
-保留 6 ms 的代价，才能完整解释 16 个百分点的提升。
-
-::bottom::
-
-示例数据 · 覆盖率与代价必须同时报告。
-
----
-layout: quote
-author: 研究笔记
-presentation:
-  preset: ucas
----
-
-> 让读者知道结论从哪里来，也知道它到哪里为止。
-
----
-layout: fact
-presentation:
-  preset: ucas
----
-
-# 89%
-
-给数字一个清楚的分母与条件。
-
----
-layout: cover
-title: 让证据清晰可见
-subtitle: 从一个问题出发，把方法、结果与边界讲清楚。
-eyebrow: 研究笔记 · Evidence in context
-date: 2026 · 秋
-presentation:
-  preset: ict
----
-
-同一份内容，五种有完整排版规则的视觉身份。
-
----
-layout: section
-kicker: 01 · 问题与方法
-index: 01
-presentation:
-  preset: ict
----
-
-# 先提出一个好问题
-
-再让每张图、每个实验和每段结论回应它。
-
----
-layout: default
-kicker: 问题 · Research question
-presentation:
-  preset: ict
----
-
-# 结果，需要怎样的上下文？
-
-一个可信的结论，需要读者同时看见**方法、证据与适用范围**。
-
-- 用同一个评估预算比较方法。
-- 同时报告平均值与不确定性。
-- 为图表保留单位、样本量和来源。[^source]
-
-<Callout type="note" title="把条件写在结论旁边">
-
-这组数据用于展示排版，不构成实测结果。
-
-</Callout>
-
-[^source]: 示例数据 · 固定预算、相同任务，供视觉对照使用。
-
----
-layout: two-cols-header
-columnRatio: 0.6
-presentation:
-  preset: ict
----
-
-# 方法与结果，放在同一页
-
-::left::
-
-<svg viewBox="0 0 560 245" role="img" aria-label="示意图：增加证据预算后，覆盖率先提升，再逐渐趋于稳定。">
-<path d="M50 20v175h475" fill="none" stroke="currentColor" opacity=".4" />
-<path d="M50 170C140 110 245 58 525 42" fill="none" stroke="var(--presentation-chart-1)" stroke-width="4" />
-<path d="M50 172C200 160 345 126 525 95" fill="none" stroke="var(--presentation-chart-2)" stroke-width="3" stroke-dasharray="8 6" />
-<text x="50" y="225" fill="currentColor" style="font-size:17px">少量证据</text>
-<text x="428" y="225" fill="currentColor" style="font-size:17px">完整证据</text>
-</svg>
-
-实线：完整方法　虚线：基线 · 示意曲线
-
-::right::
-
-| 方法 | 覆盖率 | 延迟 |
-| --- | ---: | ---: |
-| 基线 | 73% | 28 ms |
-| 完整方法 | 89% | 34 ms |
-
-保留 6 ms 的代价，才能完整解释 16 个百分点的提升。
-
-::bottom::
-
-示例数据 · 覆盖率与代价必须同时报告。
-
----
-layout: quote
-author: 研究笔记
-presentation:
-  preset: ict
----
-
-> 让读者知道结论从哪里来，也知道它到哪里为止。
-
----
-layout: fact
-presentation:
-  preset: ict
----
-
-# 89%
-
-给数字一个清楚的分母与条件。
+新方法在 100 条查询中命中 89 条，每次最多返回 10 条。

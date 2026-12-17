@@ -4,9 +4,14 @@
   --zhubai-ink: #1d2126;
   --zhubai-accent: #0b6bcb;
   --zhubai-highlight: #d9730d;
-  --zhubai-grid-opacity: 2%;
+  --zhubai-grid-opacity: 4%;
   --presentation-grid-color: var(--zhubai-accent);
-  --presentation-font-label: var(--presentation-font-mono);
+  --presentation-focus: color-mix(in srgb, var(--zhubai-highlight) 65%, var(--presentation-text));
+}
+
+.slidev-layout[data-presentation-preset="ict"],
+.slidev-layout[data-presentation-preset="ict"] .slide-frame {
+  --presentation-table-row-alt-bg: color-mix(in srgb, var(--zhubai-accent) 4%, transparent);
   --presentation-brand-muted: color-mix(in srgb, var(--presentation-accent) 72%, var(--presentation-text));
 }
 
@@ -16,16 +21,16 @@ html.dark .slidev-layout[data-presentation-preset="ict"] {
   --zhubai-accent: #5aa3e8;
   --zhubai-highlight: #e9933f;
   --zhubai-surface: #1b2733;
-  --zhubai-grid-opacity: 3%;
+  --zhubai-grid-opacity: 6%;
 }
 
 /* Align the official ICT mark with the shared reading axes. */
-.slidev-layout:is(.cover, .section, .closing)[data-presentation-preset="ict"] :is(.slide-frame__ict-lockup, .slide-frame__ict-lockup--section, .slide-frame__ict-lockup--closing) {
+.slide-frame__ict-lockup {
   position: absolute;
   z-index: 2;
   top: var(--presentation-slide-inset-top);
   left: var(--presentation-slide-inset);
-  width: min(24rem, 42vw);
+  width: min(24rem, 42%);
   height: auto;
   pointer-events: none;
 }
@@ -37,10 +42,12 @@ html.dark .slidev-layout[data-presentation-preset="ict"] .slide-frame__ict-locku
 /* The drafting grid belongs to structural pages, leaving evidence on plain paper. */
 .slidev-layout[data-presentation-preset="ict"] .slide-frame {
   --presentation-grid-major: color-mix(in srgb, var(--presentation-grid-color) var(--zhubai-grid-opacity), transparent);
-  --presentation-font-label: var(--presentation-font-mono);
+  --presentation-cover-padding: var(--presentation-slide-inset-top) var(--presentation-slide-inset) 0;
+  --presentation-cover-leading: 1.04;
+  --presentation-cover-tracking: -0.025em;
 }
 
-.slidev-layout:is(.cover, .section, .closing)[data-presentation-preset="ict"] .slide-frame::before {
+.slidev-layout:is(.cover, .section, .closing)[data-presentation-preset="ict"]:not(.slidev-layout--custom-background) .slide-frame::before {
   position: absolute;
   z-index: 0;
   inset: 0;
@@ -50,49 +57,6 @@ html.dark .slidev-layout[data-presentation-preset="ict"] .slide-frame__ict-locku
   background-size: 24px 24px;
   content: "";
   pointer-events: none;
-}
-
-.slidev-layout.cover[data-presentation-preset="ict"] .slide-cover__eyebrow,
-.slidev-layout.section[data-presentation-preset="ict"] .slide-layout-section__kicker {
-  color: var(--presentation-brand-muted);
-  font-family: var(--presentation-font-mono);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  text-transform: none;
-}
-
-.slidev-layout.section[data-presentation-preset="ict"] .slide-layout-section__index {
-  color: var(--presentation-section-index-color);
-  font-family: var(--presentation-font-mono);
-  font-size: var(--presentation-section-index-size);
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.slidev-layout.section[data-presentation-preset="ict"] .slide-layout-section h1 {
-  color: var(--presentation-text);
-  font-family: var(--presentation-font-display);
-  font-size: var(--presentation-section-size);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.04;
-}
-
-.slidev-layout:is(.default, .two-cols, .code, .references, .image-left, .image-right)[data-presentation-preset="ict"] .slide-frame h1 {
-  color: var(--presentation-text);
-  font-family: var(--presentation-font-sans);
-  font-weight: 600;
-}
-
-.slidev-layout[data-presentation-preset="ict"] .slide-frame {
-  --presentation-brand-muted: color-mix(in srgb, var(--presentation-accent) 72%, var(--presentation-text));
-  --presentation-cover-padding: var(--presentation-slide-inset-top) var(--presentation-slide-inset) 0;
-  --presentation-cover-leading: 1.04;
-  --presentation-cover-measure: 17ch;
 }
 
 /* Reserve the wordmark's row inside the grid so the outer label starts at
@@ -109,26 +73,6 @@ html.dark .slidev-layout[data-presentation-preset="ict"] .slide-frame__ict-locku
 .slidev-layout.cover[data-presentation-preset="ict"] .slide-cover :is(.slide-cover__main, .slide-cover__visual) {
   align-content: safe center;
   padding-block: 0.75rem;
-}
-
-/* Keep the institutional orange pigment; deepen prose annotations to text contrast. */
-.slidev-layout[data-presentation-preset="ict"] {
-  --presentation-focus: color-mix(in srgb, var(--zhubai-highlight) 65%, var(--presentation-text));
-}
-
-/* Technical drafting: sans display, mono labels, tight evidence grids. */
-.slidev-layout[data-presentation-preset="ict"],
-.slidev-layout[data-presentation-preset="ict"] .slide-frame {
-  --presentation-font-display: var(--presentation-font-sans);
-  --presentation-font-quote: var(--presentation-font-sans);
-  --presentation-font-quote-cjk: var(--presentation-font-sans);
-  --presentation-font-heading: var(--presentation-font-sans);
-  --presentation-body-line-height: 1.5;
-  --presentation-two-cols-gap: 2rem;
-  --presentation-blockquote-font-style: normal;
-  --presentation-media-radius: 2px;
-  --presentation-media-shadow: none;
-  --presentation-table-row-alt-bg: color-mix(in srgb, var(--zhubai-accent) 3%, transparent);
 }
 
 .slidev-layout[data-presentation-preset="ict"] :is(th, figcaption) {

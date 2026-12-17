@@ -127,7 +127,7 @@
   place-items: center;
   border: 0;
   border-radius: 999px;
-  color: #fff;
+  color: var(--presentation-bg);
   background: var(--presentation-sequence-node-bg);
   font-family: var(--presentation-font-label);
   font-size: 0.64em;
@@ -190,15 +190,6 @@
   border: 0;
   background: var(--presentation-sequence-node-bg);
   content: "";
-}
-
-html.dark .slidev-layout[data-presentation-preset] .presentation-sequence > ol > li::before,
-html.dark .slidev-layout[data-presentation-preset] .presentation-timeline > ol > li::before {
-  background: color-mix(
-    in srgb,
-    var(--presentation-sequence-node-bg) 70%,
-    var(--presentation-bg)
-  );
 }
 
 .presentation-timeline > ol > li > :is(time, strong):first-child,

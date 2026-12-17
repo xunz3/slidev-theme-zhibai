@@ -1,12 +1,20 @@
 .slide-frame {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   width: 100%;
   height: 100%;
   padding: var(--presentation-slide-padding);
   overflow: hidden;
   background: var(--presentation-frame-bg);
+}
+
+/* Slidev scales the entire page for zoom. Keep the content origin on the canvas. */
+.slide-frame:is(.slide-frame--default, .slide-frame--figure, .slide-frame--toc, .slide-frame--code, .slide-frame--two-cols, .slide-frame--image-text, .slide-frame--references),
+.slidev-layout.two-cols-header[data-presentation-native] {
+  padding-inline: calc(var(--presentation-slide-inset) / var(--slidev-slide-zoom-scale, 1));
+  padding-top: calc(var(--presentation-slide-inset-top) / var(--slidev-slide-zoom-scale, 1));
 }
 
 .slide-frame--chrome {
@@ -19,14 +27,6 @@
   padding-block: var(--presentation-slide-inset-top);
 }
 
-.slide-frame--cover {
-  padding-inline: 0;
-}
-
-.slide-frame--cover .slide-frame__content {
-  padding-inline: var(--presentation-cover-inset-x, 4rem);
-}
-
 .slide-frame__footer {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -36,8 +36,9 @@
   font-size: var(--presentation-chrome-size);
   font-family: var(--presentation-font-label, var(--presentation-font-sans));
   font-weight: 500;
-  letter-spacing: 0;
+  letter-spacing: 0.035em;
   line-height: var(--presentation-footer-line-height);
+  border-top: 1px solid var(--presentation-border-strong);
   padding-top: var(--presentation-footer-padding);
 }
 
@@ -48,6 +49,22 @@
   scrollbar-color: var(--presentation-scrollbar-thumb) var(--presentation-scrollbar-track);
   scrollbar-gutter: auto;
   scrollbar-width: thin;
+}
+
+/* A section label can share the title line without shifting the title down. */
+.slide-frame__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.slide-frame__heading > .slide-frame__kicker {
+  flex: none;
+  max-width: 35%;
+  text-align: end;
+  overflow-wrap: anywhere;
 }
 
 .slide-frame__content::-webkit-scrollbar {
@@ -77,6 +94,7 @@
 }
 
 .slide-frame__footer-left {
+  text-align: start;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -91,20 +109,16 @@
   text-align: right;
 }
 
-.slidev-layout.cover .slide-frame__content,
-.slidev-layout.toc .slide-frame__content,
 .slidev-layout.center .slide-frame__content,
 .slidev-layout.statement .slide-frame__content,
-.slidev-layout.quote .slide-frame__content,
-.slidev-layout.figure .slide-frame__content {
+.slidev-layout.quote .slide-frame__content {
   display: grid;
   place-items: center;
   width: 100%;
   overflow: hidden;
 }
 
-.slidev-layout.intro h1,
-.slidev-layout.section h1 {
+.slidev-layout.intro h1 {
   font-size: var(--presentation-size-64, 64px);
   font-family: var(--presentation-font-display);
   font-weight: 600;
@@ -113,11 +127,6 @@
 
 .slide-layout-center {
   max-width: 44rem;
-  text-align: center;
-}
-
-.slide-layout-section {
-  max-width: 54rem;
   text-align: center;
 }
 
@@ -227,9 +236,8 @@
 
 .slide-layout-toc {
   display: grid;
-  width: min(100%, 44rem);
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.9rem;
-  align-content: center;
 }
 
 .slide-layout-toc h1 {
@@ -237,7 +245,7 @@
 }
 
 /* Keep the legacy slot-heading pattern usable without duplicating the title. */
-.slide-layout-toc:has(.slide-layout-toc__extra h1) > h1 {
+.slide-layout-toc:has(.slide-layout-toc__extra h1) > :is(h1, .slide-frame__heading) {
   display: none;
 }
 
@@ -248,6 +256,35 @@
   padding: 0;
   list-style: none;
   counter-reset: toc;
+}
+
+/* Longer outlines read down each column, in the same order as keyboard focus. */
+.slide-layout-toc__list--columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(var(--toc-rows), auto);
+  grid-auto-flow: column;
+  column-gap: var(--presentation-two-cols-gap);
+}
+
+/* Short outlines can use the available page depth for larger entry points. */
+.slide-layout-toc__list:not(:has(> :nth-child(5))) {
+  & .slide-layout-toc__button {
+    padding-block: 0.875rem;
+    grid-template-columns: 4rem minmax(0, 1fr);
+  }
+
+  & .slide-layout-toc__button--unnumbered {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  & .slide-layout-toc__number {
+    font-size: 2rem;
+  }
+
+  & .slide-layout-toc__title {
+    font-family: var(--presentation-font-heading);
+    font-size: 1.5rem;
+  }
 }
 
 .slide-layout-toc__item {
@@ -303,7 +340,7 @@
   color: color-mix(in srgb, var(--presentation-accent) 78%, var(--presentation-text-muted));
   font-variant-numeric: tabular-nums;
   font-family: var(--presentation-font-label, var(--presentation-font-sans));
-  font-size: 1.28rem;
+  font-size: 1.42rem;
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.15;
@@ -320,7 +357,7 @@
   display: -webkit-box;
   overflow: hidden;
   color: var(--presentation-text);
-  font-size: 1.06rem;
+  font-size: 1.18rem;
   font-weight: 600;
   overflow-wrap: anywhere;
   white-space: normal;
@@ -339,6 +376,10 @@
   -webkit-line-clamp: 2;
 }
 
+.slide-layout-toc__extra:has(h1) {
+  order: -1;
+}
+
 .slide-layout-toc__extra:empty {
   display: none;
 }
@@ -350,7 +391,18 @@
   display: grid;
   place-items: center;
   width: 100%;
-  min-height: 0;
+  min-height: 100%;
+}
+
+.slide-layout-figure:has(> :is(h1, .slide-frame__heading)) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.slide-layout-figure > :is(h1, .slide-frame__heading) {
+  align-self: stretch;
+  flex: none;
 }
 
 .slide-layout-figure > :first-child {
@@ -365,6 +417,11 @@
   width: min(100%, var(--presentation-figure-max-width));
   max-width: none;
   margin-inline: auto;
+}
+
+.slide-layout-figure:has(> :is(h1, .slide-frame__heading)) > .presentation-media:only-of-type {
+  margin-block: auto;
+  min-height: 0;
 }
 
 .slide-layout-figure > .presentation-media

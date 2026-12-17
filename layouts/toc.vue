@@ -45,7 +45,8 @@ const tocTitle = computed(() => {
   const value = frontmatter.value.title
   if (value === false) return ''
   if (typeof value === 'string' && value.trim()) return value.trim()
-  return typeof props.title === 'string' && props.title.trim() ? props.title.trim() : 'Outline'
+  if (typeof props.title === 'string' && props.title.trim()) return props.title.trim()
+  return /^zh(?:-|$)/i.test(String($slidev.configs.lang)) ? '目录' : 'Outline'
 })
 
 const tocSections = computed(() => {
@@ -87,7 +88,12 @@ const goToSection = (slideNo?: number) => {
     <div class="slide-layout-toc">
       <h1 v-if="tocTitle">{{ tocTitle }}</h1>
 
-      <div class="slide-layout-toc__list" role="list">
+      <div
+        class="slide-layout-toc__list"
+        :class="{ 'slide-layout-toc__list--columns': tocSections.length >= 8 }"
+        :style="{ '--toc-rows': Math.ceil(tocSections.length / 2) }"
+        role="list"
+      >
         <div v-for="section in tocSections" :key="`${section.index}-${section.title}`" class="slide-layout-toc__item" role="listitem">
           <component
             :is="section.slideNo ? 'button' : 'div'"

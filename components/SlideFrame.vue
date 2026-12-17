@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { useIsSlideActive, useSlideContext } from '@slidev/client'
-import { cloneVNode, computed, h, isVNode, useSlots } from 'vue'
-import type { CSSProperties, VNode } from 'vue'
+import { computed, h, useSlots } from 'vue'
+import type { CSSProperties } from 'vue'
 import {
+  resolveFooterLabel,
   resolvePresentation,
 } from '../setup/presentation-config'
 import type {
@@ -10,6 +11,7 @@ import type {
   PresentationChrome,
 } from '../setup/presentation-config'
 import PresetBranding from '../internals/PresetBranding.vue'
+import { firstHeading, groupImages, splitLeadingHeading } from '../internals/slide-content'
 
 const props = withDefaults(defineProps<{
   canvasStyle?: CSSProperties
@@ -25,6 +27,7 @@ const props = withDefaults(defineProps<{
 const { $slidev, $frontmatter, $renderContext, $page } = useSlideContext()
 const isActive = useIsSlideActive()
 const slots = useSlots()
+
 // Only the live slide animates. Overview, next-slide previews and exports stay still.
 const motionActive = computed(() => isActive.value
   && ['slide', 'presenter'].includes($renderContext.value)
@@ -43,30 +46,14 @@ const resolved = computed(() => resolvePresentation({
   variant: props.variant,
 }))
 
-const outerStyle = computed<CSSProperties | undefined>(() => {
-  const style: CSSProperties = { ...(props.canvasStyle ?? {}) }
-  return Object.keys(style).length > 0 ? style : undefined
-})
-
 const frameStyle = computed<CSSProperties | undefined>(() => {
-  const style: CSSProperties = {}
-  if (resolved.value.accent) {
-    style['--presentation-accent'] = resolved.value.accent
-    style['--slidev-theme-primary'] = resolved.value.accent
-  }
-  return Object.keys(style).length > 0 ? style : undefined
+  const { accent } = resolved.value
+  return accent ? { '--presentation-accent': accent, '--slidev-theme-primary': accent } : undefined
 })
 
-const footerLabel = computed(() => {
-  const slideFooter = frontmatter.value.footer
-  if (slideFooter === false) return ''
-  if (slideFooter != null) return String(slideFooter)
-
-  const deckFooter = configs.value.footer
-  if (deckFooter === false) return ''
-  const value = deckFooter ?? configs.value.title ?? ''
-  return typeof value === 'string' ? value.trim() : String(value)
-})
+const footerLabel = computed(() => resolveFooterLabel(configs.value, frontmatter.value))
+const hasFooter = computed(() => resolved.value.showFooter
+  && (resolved.value.pageNumber || Boolean(footerLabel.value)))
 
 const contentKicker = computed(() => {
   if (!['default', 'intro', 'toc', 'center', 'two-cols', 'figure', 'references', 'image-text', 'code'].includes(resolved.value.variant)) return ''
@@ -74,28 +61,22 @@ const contentKicker = computed(() => {
   return typeof value === 'string' ? value.trim() : ''
 })
 
-// Insert into the authored heading's own flow, preserving nested grids, slots,
-// and interactive heading VNodes. Layouts without an H1 have no title kicker.
 const FrameContent = () => {
-  const nodes = slots.default?.({ presentation: resolved.value }) ?? []
+  const presentation = resolved.value
+  let nodes = slots.default?.({ presentation }) ?? []
+  if (slots.columns) {
+    const { heading, body } = splitLeadingHeading(nodes)
+    nodes = [...heading, ...slots.columns({ body })]
+  } else if (presentation.variant === 'default') {
+    nodes = groupImages(nodes)
+  }
+
   if (!contentKicker.value) return nodes
-  let inserted = false
-  const visit = (children: unknown[]): unknown[] => children.flatMap(child => {
-    if (!isVNode(child)) return [child]
-    if (!inserted && child.type === 'h1') {
-      inserted = true
-      return [h('div', { class: 'slide-frame__kicker' }, contentKicker.value), child]
-    }
-    if (!inserted && Array.isArray(child.children)) {
-      const copy = cloneVNode(child)
-      copy.children = visit(child.children) as typeof child.children
-      copy.dynamicChildren = null
-      copy.patchFlag = 0
-      return [copy]
-    }
-    return [child]
-  })
-  return visit(nodes) as VNode[]
+  return firstHeading(nodes, heading => {
+    const label = h('div', { class: 'slide-frame__kicker' }, contentKicker.value)
+    if (['intro', 'center'].includes(presentation.variant)) return [label, heading]
+    return [h('header', { class: 'slide-frame__heading' }, [heading, label])]
+  }).content
 }
 
 // Let keyboard readers scroll a focused content region without advancing the deck.
@@ -108,7 +89,6 @@ const onContentKeydown = (event: KeyboardEvent) => {
     && ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)
   ) event.stopPropagation()
 }
-
 </script>
 
 <template>
@@ -116,16 +96,17 @@ const onContentKeydown = (event: KeyboardEvent) => {
     class="slidev-layout"
     :class="[resolved.variant, { 'slidev-layout--custom-background': canvasStyle?.background || canvasStyle?.backgroundImage }]"
     :data-presentation-preset="resolved.preset"
+    :data-presentation-design="resolved.design"
     :data-presentation-cover-align="resolved.variant === 'cover' ? resolved.coverAlign : undefined"
     :data-presentation-density="resolved.density"
-    :style="outerStyle"
+    :style="canvasStyle"
   >
     <div
       class="slide-frame"
       :class="[
         `slide-frame--${resolved.variant}`,
         {
-          'slide-frame--chrome': resolved.showFooter,
+          'slide-frame--chrome': hasFooter,
         },
       ]"
       :data-presentation-preset="resolved.preset"
@@ -147,7 +128,7 @@ const onContentKeydown = (event: KeyboardEvent) => {
       </main>
 
       <footer
-        v-if="resolved.showFooter"
+        v-if="hasFooter"
         class="slide-frame__footer"
         :class="{ 'slide-frame__footer--page-only': !footerLabel }"
       >

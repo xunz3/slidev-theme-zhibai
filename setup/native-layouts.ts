@@ -1,4 +1,4 @@
-import { resolvePresentation } from './presentation-config'
+import { resolveFooterLabel, resolvePresentation } from './presentation-config'
 import { columnVariables } from './columns'
 
 type NativeContext = {
@@ -53,6 +53,7 @@ export const normalizeNativeLayouts = (root: Document | Element, context: Native
     })
     layout.dataset.presentationNative = rawVariant
     layout.dataset.presentationPreset = state.preset
+    layout.dataset.presentationDesign = state.design
     layout.dataset.presentationDensity = state.density
     if (rawVariant === 'two-cols-header') {
       for (const [key, value] of Object.entries(columnVariables(slide.columnRatio))) {
@@ -70,7 +71,8 @@ export const normalizeNativeLayouts = (root: Document | Element, context: Native
     }
 
     let footer = layout.querySelector<HTMLElement>(':scope > .presentation-native-footer')
-    if (!state.showFooter) {
+    const text = resolveFooterLabel(context.deck, slide)
+    if (!state.showFooter || (!text && !state.pageNumber)) {
       footer?.remove()
       delete layout.dataset.presentationFooter
       continue
@@ -81,8 +83,7 @@ export const normalizeNativeLayouts = (root: Document | Element, context: Native
     }
     layout.dataset.presentationFooter = 'visible'
     const label = footer.querySelector<HTMLElement>('.slide-frame__footer-left')!
-    const text = slide.footer ?? context.deck.footer ?? context.deck.title ?? ''
-    setText(label, text === false ? '' : String(text).trim())
+    setText(label, text)
     label.hidden = !label.textContent
     footer.classList.toggle('slide-frame__footer--page-only', !label.textContent)
     const numbering = footer.querySelector<HTMLElement>('.slide-frame__page')!

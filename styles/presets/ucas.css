@@ -1,10 +1,9 @@
-/* Folio: institutional blue and the unchanged official signature. */
+/* UCAS · Qingdai composition with the official bilingual signature. */
 .slidev-layout[data-presentation-preset="ucas"] {
   --zhubai-paper: #f9fafc;
   --zhubai-ink: #1d2126;
   --zhubai-accent: #1d4e8e;
   --zhubai-highlight: #b3352c;
-  --presentation-brand-muted: color-mix(in srgb, var(--presentation-accent) 75%, var(--presentation-text));
 }
 
 html.dark .slidev-layout[data-presentation-preset="ucas"] {
@@ -15,120 +14,39 @@ html.dark .slidev-layout[data-presentation-preset="ucas"] {
   --zhubai-surface: #1d2530;
 }
 
-/* The official UCAS signature remains unchanged and centered above the folio. */
-.slidev-layout.cover[data-presentation-preset="ucas"] .slide-frame__ucas-rail {
-  position: absolute;
-  z-index: 2;
-  top: var(--presentation-slide-inset-top);
-  left: 50%;
-  width: 13.5rem;
-  margin: 0;
-  transform: translateX(-50%);
+.slidev-layout[data-presentation-preset="ucas"],
+.slidev-layout[data-presentation-preset="ucas"] .slide-frame {
+  --presentation-brand-muted: color-mix(in srgb, var(--presentation-accent) 75%, var(--presentation-text));
+  --presentation-font-heading: var(--presentation-font-sans);
+  --presentation-caption-size: 0.8125rem;
+  --presentation-table-header-bg: color-mix(in srgb, var(--zhubai-accent) 7%, transparent);
+  --presentation-table-rule-color: var(--zhubai-accent);
+  --presentation-cover-padding: 5.8rem 0 0;
+  --presentation-cover-size: 3.75rem;
+  --presentation-cover-tracking: 0;
 }
 
-.slidev-layout.cover[data-presentation-preset="ucas"] .slide-frame__ucas-rail-brand,
-.slidev-layout.section[data-presentation-preset="ucas"] .slide-frame__ucas-wordmark,
-.slidev-layout.closing[data-presentation-preset="ucas"] .slide-frame__ucas-rail-brand {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.slidev-layout.section[data-presentation-preset="ucas"] .slide-frame__ucas-wordmark,
-.slidev-layout.closing[data-presentation-preset="ucas"] .slide-frame__ucas-rail {
+.slide-frame__ucas-wordmark {
   position: absolute;
   z-index: 2;
   top: var(--presentation-slide-inset-top);
   left: var(--presentation-slide-inset);
   width: 12rem;
+  height: auto;
   pointer-events: none;
 }
 
-/* Keep balanced headings; compact full-width CJK punctuation at display size. */
-.slidev-layout.cover[data-presentation-preset="ucas"] :is(.slide-cover__title, .slide-cover__body > h1) {
-  font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "halt" 1;
+.slidev-layout.cover[data-presentation-cover-align="center"] .slide-frame__ucas-wordmark {
+  left: 50%;
+  width: 13.5rem;
+  transform: translateX(-50%);
 }
 
-html.dark .slidev-layout[data-presentation-preset="ucas"] :is(.slide-frame__ucas-rail-brand, .slide-frame__ucas-wordmark) {
-  /* Preserve the emblem’s white cutouts in dark mode. */
+html.dark .slide-frame__ucas-wordmark {
   filter: grayscale(1) invert(1);
   mix-blend-mode: screen;
 }
 
-.slidev-layout.cover[data-presentation-preset="ucas"] .slide-cover__eyebrow,
-.slidev-layout.section[data-presentation-preset="ucas"] .slide-layout-section__kicker {
-  color: var(--presentation-brand-muted);
-  font-family: var(--presentation-font-sans);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  text-transform: none;
-}
-
-.slidev-layout.section[data-presentation-preset="ucas"] .slide-layout-section {
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  text-align: center;
-}
-
-.slidev-layout.section[data-presentation-preset="ucas"] .slide-layout-section__index {
-  color: var(--presentation-section-index-color);
-  font-family: var(--presentation-font-serif);
-  font-size: var(--presentation-section-index-size);
-  font-variant-numeric: oldstyle-nums;
-  font-weight: 600;
-  line-height: 0.82;
-}
-
-.slidev-layout.section[data-presentation-preset="ucas"] .slide-layout-section h1 {
-  max-width: 19ch;
-  margin-inline: auto;
-  color: var(--presentation-text);
-  font-family: var(--presentation-font-display);
-  font-size: var(--presentation-section-size);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.04;
-}
-
-.slidev-layout:is(.default, .two-cols, .code, .references, .image-left, .image-right)[data-presentation-preset="ucas"] .slide-frame h1 {
-  color: var(--presentation-text);
-  font-family: var(--presentation-font-sans);
-  font-size: var(--presentation-slide-title-size);
-  font-weight: 600;
-}
-
-.slidev-layout.cover[data-presentation-preset="ucas"][data-presentation-cover-align="left"] .slide-frame__ucas-rail {
-  left: var(--presentation-slide-inset);
-  transform: none;
-}
-
-.slidev-layout.closing[data-presentation-preset="ucas"] .presentation-closing--minimal {
-  justify-items: center;
-  text-align: center;
-}
-
-.slidev-layout[data-presentation-preset="ucas"] .slide-frame {
-  --presentation-brand-muted: color-mix(in srgb, var(--presentation-accent) 75%, var(--presentation-text));
-  --presentation-cover-padding: 5.8rem var(--presentation-slide-inset) 2rem;
-  --presentation-cover-padding-mobile: 5rem 1.5rem 1.25rem;
-  --presentation-cover-width: 68rem;
-}
-
-/* Academic reading: compact evidence, institutional-blue structural rules. */
-.slidev-layout[data-presentation-preset="ucas"],
-.slidev-layout[data-presentation-preset="ucas"] .slide-frame {
-  --presentation-body-line-height: 1.55;
-  --presentation-two-cols-gap: 2rem;
-  --presentation-font-heading: var(--presentation-font-sans);
-  --presentation-caption-size: 0.8125rem;
-  --presentation-media-radius: 3px;
-  --presentation-media-shadow: none;
-  --presentation-table-header-bg: color-mix(in srgb, var(--zhubai-accent) 5%, transparent);
-  --presentation-table-rule-color: var(--zhubai-accent);
-  --presentation-blockquote-font-style: normal;
-}
-
-.slidev-layout[data-presentation-preset="ucas"] th {
-  border-bottom-color: var(--presentation-table-rule-color);
+.slidev-layout.cover[data-presentation-preset="ucas"] :is(.slide-cover__title, .slide-cover__body > h1) {
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "halt" 1;
 }

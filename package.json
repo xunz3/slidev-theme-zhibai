@@ -2,7 +2,7 @@
 	"name": "slidev-theme-zhibai",
 	"version": "0.7.0",
 	"type": "module",
-	"description": "Zhibai: a Chinese-first Slidev theme with paper, ink, generous whitespace, and five presentation presets.",
+	"description": "Zhibai: a Chinese-first Slidev theme with paper, ink, generous whitespace, three typographic styles, and two institutional editions.",
 	"license": "MIT",
 	"repository": {
 		"type": "git",
@@ -41,6 +41,7 @@
 		"export": "slidev export example.md",
 		"screenshot": "slidev export example.md --format png",
 		"build:preview": "node scripts/build-preview.mjs",
+		"test:layout": "node --test tests/layout.spec.mjs",
 		"test:release": "node --test tests/release.spec.mjs",
 		"package:check": "node scripts/check-package.mjs",
 		"release:check": "node scripts/validate-release.mjs"

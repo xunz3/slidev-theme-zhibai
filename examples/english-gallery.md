@@ -1,5 +1,5 @@
 ---
-theme: ../
+theme: zhibai
 lang: en
 fonts:
   italic: true
@@ -17,121 +17,128 @@ themeConfig:
   presentation:
     preset: zhubai
 layout: cover
-title: Reliable Decisions under Distribution Shift
-subtitle: A reproducible workflow for comparing methods, measuring uncertainty, and explaining tradeoffs.
-eyebrow: RESEARCH SEMINAR · SYSTEMS & EVIDENCE
+title: How Much Is Better Retrieval Worth?
+subtitle: Measuring search coverage and response time on the same queries
+eyebrow: Research seminar · Systems & Evidence
 date: October 2026
 ---
 
-A collaborative research talk. Names, affiliations, and measurements are illustrative.
-
 ---
-layout: "section"
-index: "01"
-kicker: "QUESTION · MEASUREMENT"
-presentation: {"preset":"zhubai"}
+layout: section
+kicker: QUESTION · MEASUREMENT
 ---
 
-# What changes when the data changes?
+# What do six extra milliseconds buy?
 
-State the question before choosing the metric.
+Two retrieval methods, one set of queries, and a limit of ten results per query.
 
 ---
-layout: "default"
-kicker: "RESEARCH QUESTION"
-presentation: {"preset":"zhubai"}
+layout: default
+kicker: RESEARCH QUESTION
 ---
 
-# A result needs a reproducible comparison
+# What counts as a successful search?
 
-A useful comparison makes its *assumptions*, **measurement conditions, and limitations** visible to the audience.
+A query counts as a **hit** if any of the first ten results contains its *reference answer*.
 
-- Use the same workload and evaluation budget for both methods.
-- Report uncertainty alongside the average performance.
-- Record the observation window and the source of every measurement.[^data]
+- Run both methods on the same 100 queries.
+- Count at most one hit per query.
+- Measure response time from request to the last result.[^data]
 
-<Callout type="note" title="Keep the operating boundary beside the claim">
+<Callout type="note" title="One query, one vote">
 
-The measurements in this deck are illustrative and are not experimental findings.
+Finding the answer three times still counts as one hit.
 
 </Callout>
 
-[^data]: Example dataset · identical workloads, budgets, and measurement windows.
+[^data]: All names, affiliations and measurements in this example are illustrative.
 
 ---
-layout: "two-cols-header"
+layout: two-cols-header
 columnRatio: 0.6
-presentation: {"preset":"zhubai"}
 ---
 
 # Compare coverage and cost together
 
 ::left::
 
-<svg viewBox="0 0 560 245" role="img" aria-label="Illustrative chart: coverage improves as the evidence budget increases, then levels off.">
-<path d="M50 20v175h475" fill="none" stroke="currentColor" opacity=".4" />
-<path d="M50 170C140 110 245 58 525 42" fill="none" stroke="var(--presentation-chart-1)" stroke-width="4" />
-<path d="M50 172C200 160 345 126 525 95" fill="none" stroke="var(--presentation-chart-2)" stroke-width="3" stroke-dasharray="8 6" />
-<text x="50" y="225" fill="currentColor" style="font-size:17px">Small budget</text>
-<text x="410" y="225" fill="currentColor" style="font-size:17px">Full budget</text>
+<svg viewBox="0 0 540 265" role="img" aria-label="In 100 queries, the new method finds 89 answers and the baseline finds 73 at a limit of ten results.">
+  <g fill="none" stroke="currentColor" opacity=".35">
+    <path d="M65 20V220H460" />
+    <path d="M65 20H460M65 120H460" stroke-dasharray="3 5" />
+  </g>
+  <g fill="currentColor" style="font-size: 18px" text-anchor="end">
+    <text x="54" y="26">100%</text>
+    <text x="54" y="126">50%</text>
+    <text x="54" y="226">0%</text>
+    <text x="460" y="250">10 results</text>
+    <text x="65" y="250" text-anchor="start">1 result</text>
+  </g>
+  <g fill="none" stroke-width="4">
+    <path d="M65 182L153 126L240 88L328 60L460 42" stroke="var(--presentation-chart-1)" />
+    <path d="M65 190L153 154L240 116L328 94L460 74" stroke="var(--presentation-chart-2)" stroke-dasharray="8 6" />
+  </g>
+  <g fill="currentColor" style="font-size: 20px; font-weight: 600">
+    <text x="474" y="48">89%</text>
+    <text x="474" y="80">73%</text>
+  </g>
 </svg>
 
-Solid: proposed method · Dashed: baseline.
+The solid line shows the new method. The dashed line shows the baseline.
 
 ::right::
 
-| Method | Coverage | Latency |
+| Method | Coverage | Mean time |
 | --- | ---: | ---: |
 | Baseline | 73% | 28 ms |
-| Proposed | 89% | 34 ms |
+| New | 89% | 34 ms |
 
-The extra 6 ms is part of the result, alongside the 16 percentage point gain.
+The new method finds 16 more answers per 100 queries and takes 6 ms longer on average.
 
 ::bottom::
 
-Illustrative data · equal budgets and identical workloads.
+The table shows results at the ten-result limit.
 
 ---
-layout: "two-cols"
+layout: two-cols
 columnRatio: 0.55
-presentation: {"preset":"zhubai"}
 ---
 
 # What the average conceals
 
-The mean describes the centre of the observations. It does not describe every request.
+The mean response time gives each request the same weight.
 
-$$\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i$$
+$$
+\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i
+$$
 
-Always state the sample and the observation window.
+Even a small change in the mean can hide a long wait for some users.
 
 ::right::
 
-# Check the long tail
+# How long do users wait?
 
-| Measure | Before | After |
+| Measure | Baseline | New |
 | --- | ---: | ---: |
-| p50 latency | 180 ms | 110 ms |
-| p95 latency | 430 ms | 280 ms |
-| Error rate | 0.2% | 0.2% |
+| p50 latency | 24 ms | 29 ms |
+| p95 latency | 46 ms | 63 ms |
+| Mean | 28 ms | 34 ms |
 
-Example data · report the distribution, not just a single number.
-
----
-layout: "quote"
-author: "Research working principle"
-source: "Systems & Evidence seminar"
-presentation: {"preset":"zhubai"}
----
-
-> A useful result tells us both what changed and the conditions under which the change holds.
+At the 95th percentile, the gap grows to 17 ms.
 
 ---
-layout: "code"
-presentation: {"preset":"zhubai"}
+layout: quote
+author: Research notes
+source: Systems & Evidence seminar
 ---
 
-# Make independent work explicit
+> The value of six milliseconds depends on the time a missed answer costs the person searching.
+
+---
+layout: code
+---
+
+# Can we recover those milliseconds?
 
 ```ts
 const [documents, profile] = await Promise.all([
@@ -141,630 +148,22 @@ const [documents, profile] = await Promise.all([
 return rank(documents, profile)
 ```
 
-The two operations must be independent. Each needs a timeout and an observable failure path.
+If retrieval is independent of the user profile, the two requests can run in parallel. Measure the result before adopting the change.
 
 ---
-layout: "references"
-presentation: {"preset":"zhubai"}
+layout: references
 ---
 
-# Make the evidence traceable
+# What to save for the next run
 
-1. **Measurement protocol.** Equal workloads, budgets, and observation windows.
-2. **Dataset record.** All values in this demonstration are illustrative.
-3. **Reproduction notes.** Record parameters, source revisions, and known limitations.
+1. **Query set.** Keep the 100 queries and their reference answers together.
+2. **Run configuration.** Record the index revision and the ten-result limit.
+3. **Request log.** Save each hit and its response time so the tail can be checked.
 
-Use this page for the actual sources and reproduction details of your talk.
-
----
-layout: "end"
-presentation: {"preset":"zhubai"}
----
-
-# Better evidence, clearer decisions
-
-Explain the improvement, its cost, and the boundary of the claim.
-
----
-layout: "cover"
-title: "Reliable Decisions under Distribution Shift"
-subtitle: "A reproducible workflow for comparing methods, measuring uncertainty, and explaining tradeoffs."
-eyebrow: "RESEARCH SEMINAR · SYSTEMS & EVIDENCE"
-date: "October 2026"
-presentation: {"preset":"qingdai"}
----
-
-A collaborative research talk. Names, affiliations, and measurements are illustrative.
-
----
-layout: "section"
-index: "01"
-kicker: "QUESTION · MEASUREMENT"
-presentation: {"preset":"qingdai"}
----
-
-# What changes when the data changes?
-
-State the question before choosing the metric.
-
----
-layout: "default"
-kicker: "RESEARCH QUESTION"
-presentation: {"preset":"qingdai"}
----
-
-# A result needs a reproducible comparison
-
-A useful comparison makes its *assumptions*, **measurement conditions, and limitations** visible to the audience.
-
-- Use the same workload and evaluation budget for both methods.
-- Report uncertainty alongside the average performance.
-- Record the observation window and the source of every measurement.[^data]
-
-<Callout type="note" title="Keep the operating boundary beside the claim">
-
-The measurements in this deck are illustrative and are not experimental findings.
-
-</Callout>
-
-[^data]: Example dataset · identical workloads, budgets, and measurement windows.
-
----
-layout: "two-cols-header"
-columnRatio: 0.6
-presentation: {"preset":"qingdai"}
----
-
-# Compare coverage and cost together
-
-::left::
-
-<svg viewBox="0 0 560 245" role="img" aria-label="Illustrative chart: coverage improves as the evidence budget increases, then levels off.">
-<path d="M50 20v175h475" fill="none" stroke="currentColor" opacity=".4" />
-<path d="M50 170C140 110 245 58 525 42" fill="none" stroke="var(--presentation-chart-1)" stroke-width="4" />
-<path d="M50 172C200 160 345 126 525 95" fill="none" stroke="var(--presentation-chart-2)" stroke-width="3" stroke-dasharray="8 6" />
-<text x="50" y="225" fill="currentColor" style="font-size:17px">Small budget</text>
-<text x="410" y="225" fill="currentColor" style="font-size:17px">Full budget</text>
-</svg>
-
-Solid: proposed method · Dashed: baseline.
-
-::right::
-
-| Method | Coverage | Latency |
-| --- | ---: | ---: |
-| Baseline | 73% | 28 ms |
-| Proposed | 89% | 34 ms |
-
-The extra 6 ms is part of the result, alongside the 16 percentage point gain.
-
-::bottom::
-
-Illustrative data · equal budgets and identical workloads.
-
----
-layout: "two-cols"
-columnRatio: 0.55
-presentation: {"preset":"qingdai"}
----
-
-# What the average conceals
-
-The mean describes the centre of the observations. It does not describe every request.
-
-$$\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i$$
-
-Always state the sample and the observation window.
-
-::right::
-
-# Check the long tail
-
-| Measure | Before | After |
-| --- | ---: | ---: |
-| p50 latency | 180 ms | 110 ms |
-| p95 latency | 430 ms | 280 ms |
-| Error rate | 0.2% | 0.2% |
-
-Example data · report the distribution, not just a single number.
-
----
-layout: "quote"
-author: "Research working principle"
-source: "Systems & Evidence seminar"
-presentation: {"preset":"qingdai"}
----
-
-> A useful result tells us both what changed and the conditions under which the change holds.
-
----
-layout: "code"
-presentation: {"preset":"qingdai"}
----
-
-# Make independent work explicit
-
-```ts
-const [documents, profile] = await Promise.all([
-  retrieve(query),
-  loadProfile(userId),
-])
-return rank(documents, profile)
-```
-
-The two operations must be independent. Each needs a timeout and an observable failure path.
-
----
-layout: "references"
-presentation: {"preset":"qingdai"}
----
-
-# Make the evidence traceable
-
-1. **Measurement protocol.** Equal workloads, budgets, and observation windows.
-2. **Dataset record.** All values in this demonstration are illustrative.
-3. **Reproduction notes.** Record parameters, source revisions, and known limitations.
-
-Use this page for the actual sources and reproduction details of your talk.
-
----
-layout: "end"
-presentation: {"preset":"qingdai"}
----
-
-# Better evidence, clearer decisions
-
-Explain the improvement, its cost, and the boundary of the claim.
-
----
-layout: "cover"
-title: "Reliable Decisions under Distribution Shift"
-subtitle: "A reproducible workflow for comparing methods, measuring uncertainty, and explaining tradeoffs."
-eyebrow: "RESEARCH SEMINAR · SYSTEMS & EVIDENCE"
-date: "October 2026"
-presentation: {"preset":"songmo"}
----
-
-A collaborative research talk. Names, affiliations, and measurements are illustrative.
-
----
-layout: "section"
-index: "01"
-kicker: "QUESTION · MEASUREMENT"
-presentation: {"preset":"songmo"}
----
-
-# What changes when the data changes?
-
-State the question before choosing the metric.
-
----
-layout: "default"
-kicker: "RESEARCH QUESTION"
-presentation: {"preset":"songmo"}
----
-
-# A result needs a reproducible comparison
-
-A useful comparison makes its *assumptions*, **measurement conditions, and limitations** visible to the audience.
-
-- Use the same workload and evaluation budget for both methods.
-- Report uncertainty alongside the average performance.
-- Record the observation window and the source of every measurement.[^data]
-
-<Callout type="note" title="Keep the operating boundary beside the claim">
-
-The measurements in this deck are illustrative and are not experimental findings.
-
-</Callout>
-
-[^data]: Example dataset · identical workloads, budgets, and measurement windows.
-
----
-layout: "two-cols-header"
-columnRatio: 0.6
-presentation: {"preset":"songmo"}
----
-
-# Compare coverage and cost together
-
-::left::
-
-<svg viewBox="0 0 560 245" role="img" aria-label="Illustrative chart: coverage improves as the evidence budget increases, then levels off.">
-<path d="M50 20v175h475" fill="none" stroke="currentColor" opacity=".4" />
-<path d="M50 170C140 110 245 58 525 42" fill="none" stroke="var(--presentation-chart-1)" stroke-width="4" />
-<path d="M50 172C200 160 345 126 525 95" fill="none" stroke="var(--presentation-chart-2)" stroke-width="3" stroke-dasharray="8 6" />
-<text x="50" y="225" fill="currentColor" style="font-size:17px">Small budget</text>
-<text x="410" y="225" fill="currentColor" style="font-size:17px">Full budget</text>
-</svg>
-
-Solid: proposed method · Dashed: baseline.
-
-::right::
-
-| Method | Coverage | Latency |
-| --- | ---: | ---: |
-| Baseline | 73% | 28 ms |
-| Proposed | 89% | 34 ms |
-
-The extra 6 ms is part of the result, alongside the 16 percentage point gain.
-
-::bottom::
-
-Illustrative data · equal budgets and identical workloads.
-
----
-layout: "two-cols"
-columnRatio: 0.55
-presentation: {"preset":"songmo"}
----
-
-# What the average conceals
-
-The mean describes the centre of the observations. It does not describe every request.
-
-$$\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i$$
-
-Always state the sample and the observation window.
-
-::right::
-
-# Check the long tail
-
-| Measure | Before | After |
-| --- | ---: | ---: |
-| p50 latency | 180 ms | 110 ms |
-| p95 latency | 430 ms | 280 ms |
-| Error rate | 0.2% | 0.2% |
-
-Example data · report the distribution, not just a single number.
-
----
-layout: "quote"
-author: "Research working principle"
-source: "Systems & Evidence seminar"
-presentation: {"preset":"songmo"}
----
-
-> A useful result tells us both what changed and the conditions under which the change holds.
-
----
-layout: "code"
-presentation: {"preset":"songmo"}
----
-
-# Make independent work explicit
-
-```ts
-const [documents, profile] = await Promise.all([
-  retrieve(query),
-  loadProfile(userId),
-])
-return rank(documents, profile)
-```
-
-The two operations must be independent. Each needs a timeout and an observable failure path.
-
----
-layout: "references"
-presentation: {"preset":"songmo"}
----
-
-# Make the evidence traceable
-
-1. **Measurement protocol.** Equal workloads, budgets, and observation windows.
-2. **Dataset record.** All values in this demonstration are illustrative.
-3. **Reproduction notes.** Record parameters, source revisions, and known limitations.
-
-Use this page for the actual sources and reproduction details of your talk.
-
----
-layout: "end"
-presentation: {"preset":"songmo"}
----
-
-# Better evidence, clearer decisions
-
-Explain the improvement, its cost, and the boundary of the claim.
-
----
-layout: "cover"
-title: "Reliable Decisions under Distribution Shift"
-subtitle: "A reproducible workflow for comparing methods, measuring uncertainty, and explaining tradeoffs."
-eyebrow: "RESEARCH SEMINAR · SYSTEMS & EVIDENCE"
-date: "October 2026"
-presentation: {"preset":"ucas"}
----
-
-A collaborative research talk. Names, affiliations, and measurements are illustrative.
-
----
-layout: "section"
-index: "01"
-kicker: "QUESTION · MEASUREMENT"
-presentation: {"preset":"ucas"}
----
-
-# What changes when the data changes?
-
-State the question before choosing the metric.
-
----
-layout: "default"
-kicker: "RESEARCH QUESTION"
-presentation: {"preset":"ucas"}
----
-
-# A result needs a reproducible comparison
-
-A useful comparison makes its *assumptions*, **measurement conditions, and limitations** visible to the audience.
-
-- Use the same workload and evaluation budget for both methods.
-- Report uncertainty alongside the average performance.
-- Record the observation window and the source of every measurement.[^data]
-
-<Callout type="note" title="Keep the operating boundary beside the claim">
-
-The measurements in this deck are illustrative and are not experimental findings.
-
-</Callout>
-
-[^data]: Example dataset · identical workloads, budgets, and measurement windows.
-
----
-layout: "two-cols-header"
-columnRatio: 0.6
-presentation: {"preset":"ucas"}
----
-
-# Compare coverage and cost together
-
-::left::
-
-<svg viewBox="0 0 560 245" role="img" aria-label="Illustrative chart: coverage improves as the evidence budget increases, then levels off.">
-<path d="M50 20v175h475" fill="none" stroke="currentColor" opacity=".4" />
-<path d="M50 170C140 110 245 58 525 42" fill="none" stroke="var(--presentation-chart-1)" stroke-width="4" />
-<path d="M50 172C200 160 345 126 525 95" fill="none" stroke="var(--presentation-chart-2)" stroke-width="3" stroke-dasharray="8 6" />
-<text x="50" y="225" fill="currentColor" style="font-size:17px">Small budget</text>
-<text x="410" y="225" fill="currentColor" style="font-size:17px">Full budget</text>
-</svg>
-
-Solid: proposed method · Dashed: baseline.
-
-::right::
-
-| Method | Coverage | Latency |
-| --- | ---: | ---: |
-| Baseline | 73% | 28 ms |
-| Proposed | 89% | 34 ms |
-
-The extra 6 ms is part of the result, alongside the 16 percentage point gain.
-
-::bottom::
-
-Illustrative data · equal budgets and identical workloads.
-
----
-layout: "two-cols"
-columnRatio: 0.55
-presentation: {"preset":"ucas"}
----
-
-# What the average conceals
-
-The mean describes the centre of the observations. It does not describe every request.
-
-$$\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i$$
-
-Always state the sample and the observation window.
-
-::right::
-
-# Check the long tail
-
-| Measure | Before | After |
-| --- | ---: | ---: |
-| p50 latency | 180 ms | 110 ms |
-| p95 latency | 430 ms | 280 ms |
-| Error rate | 0.2% | 0.2% |
-
-Example data · report the distribution, not just a single number.
-
----
-layout: "quote"
-author: "Research working principle"
-source: "Systems & Evidence seminar"
-presentation: {"preset":"ucas"}
----
-
-> A useful result tells us both what changed and the conditions under which the change holds.
-
----
-layout: "code"
-presentation: {"preset":"ucas"}
----
-
-# Make independent work explicit
-
-```ts
-const [documents, profile] = await Promise.all([
-  retrieve(query),
-  loadProfile(userId),
-])
-return rank(documents, profile)
-```
-
-The two operations must be independent. Each needs a timeout and an observable failure path.
-
----
-layout: "references"
-presentation: {"preset":"ucas"}
----
-
-# Make the evidence traceable
-
-1. **Measurement protocol.** Equal workloads, budgets, and observation windows.
-2. **Dataset record.** All values in this demonstration are illustrative.
-3. **Reproduction notes.** Record parameters, source revisions, and known limitations.
-
-Use this page for the actual sources and reproduction details of your talk.
-
----
-layout: "end"
-presentation: {"preset":"ucas"}
----
-
-# Better evidence, clearer decisions
-
-Explain the improvement, its cost, and the boundary of the claim.
-
----
-layout: "cover"
-title: "Reliable Decisions under Distribution Shift"
-subtitle: "A reproducible workflow for comparing methods, measuring uncertainty, and explaining tradeoffs."
-eyebrow: "RESEARCH SEMINAR · SYSTEMS & EVIDENCE"
-date: "October 2026"
-presentation: {"preset":"ict"}
----
-
-A collaborative research talk. Names, affiliations, and measurements are illustrative.
-
----
-layout: "section"
-index: "01"
-kicker: "QUESTION · MEASUREMENT"
-presentation: {"preset":"ict"}
----
-
-# What changes when the data changes?
-
-State the question before choosing the metric.
-
----
-layout: "default"
-kicker: "RESEARCH QUESTION"
-presentation: {"preset":"ict"}
----
-
-# A result needs a reproducible comparison
-
-A useful comparison makes its *assumptions*, **measurement conditions, and limitations** visible to the audience.
-
-- Use the same workload and evaluation budget for both methods.
-- Report uncertainty alongside the average performance.
-- Record the observation window and the source of every measurement.[^data]
-
-<Callout type="note" title="Keep the operating boundary beside the claim">
-
-The measurements in this deck are illustrative and are not experimental findings.
-
-</Callout>
-
-[^data]: Example dataset · identical workloads, budgets, and measurement windows.
-
----
-layout: "two-cols-header"
-columnRatio: 0.6
-presentation: {"preset":"ict"}
----
-
-# Compare coverage and cost together
-
-::left::
-
-<svg viewBox="0 0 560 245" role="img" aria-label="Illustrative chart: coverage improves as the evidence budget increases, then levels off.">
-<path d="M50 20v175h475" fill="none" stroke="currentColor" opacity=".4" />
-<path d="M50 170C140 110 245 58 525 42" fill="none" stroke="var(--presentation-chart-1)" stroke-width="4" />
-<path d="M50 172C200 160 345 126 525 95" fill="none" stroke="var(--presentation-chart-2)" stroke-width="3" stroke-dasharray="8 6" />
-<text x="50" y="225" fill="currentColor" style="font-size:17px">Small budget</text>
-<text x="410" y="225" fill="currentColor" style="font-size:17px">Full budget</text>
-</svg>
-
-Solid: proposed method · Dashed: baseline.
-
-::right::
-
-| Method | Coverage | Latency |
-| --- | ---: | ---: |
-| Baseline | 73% | 28 ms |
-| Proposed | 89% | 34 ms |
-
-The extra 6 ms is part of the result, alongside the 16 percentage point gain.
-
-::bottom::
-
-Illustrative data · equal budgets and identical workloads.
-
----
-layout: "two-cols"
-columnRatio: 0.55
-presentation: {"preset":"ict"}
----
-
-# What the average conceals
-
-The mean describes the centre of the observations. It does not describe every request.
-
-$$\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i$$
-
-Always state the sample and the observation window.
-
-::right::
-
-# Check the long tail
-
-| Measure | Before | After |
-| --- | ---: | ---: |
-| p50 latency | 180 ms | 110 ms |
-| p95 latency | 430 ms | 280 ms |
-| Error rate | 0.2% | 0.2% |
-
-Example data · report the distribution, not just a single number.
-
----
-layout: "quote"
-author: "Research working principle"
-source: "Systems & Evidence seminar"
-presentation: {"preset":"ict"}
----
-
-> A useful result tells us both what changed and the conditions under which the change holds.
-
----
-layout: "code"
-presentation: {"preset":"ict"}
----
-
-# Make independent work explicit
-
-```ts
-const [documents, profile] = await Promise.all([
-  retrieve(query),
-  loadProfile(userId),
-])
-return rank(documents, profile)
-```
-
-The two operations must be independent. Each needs a timeout and an observable failure path.
-
----
-layout: "references"
-presentation: {"preset":"ict"}
----
-
-# Make the evidence traceable
-
-1. **Measurement protocol.** Equal workloads, budgets, and observation windows.
-2. **Dataset record.** All values in this demonstration are illustrative.
-3. **Reproduction notes.** Record parameters, source revisions, and known limitations.
-
-Use this page for the actual sources and reproduction details of your talk.
-
 ---
-layout: "end"
-presentation: {"preset":"ict"}
+layout: end
 ---
 
-# Better evidence, clearer decisions
+# 16 more hits per 100 queries
 
-Explain the improvement, its cost, and the boundary of the claim.
+The next test is whether parallel requests can narrow the 17 ms gap at the 95th percentile.

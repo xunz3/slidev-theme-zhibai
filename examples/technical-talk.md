@@ -1,52 +1,49 @@
 ---
 theme: zhibai
 layout: cover
-title: 检索系统，如何减少等待？
-subtitle: 一次从观测、改造到验证的技术分享。
+lang: zh-CN
+title: 如何减少检索等待？
+subtitle: 让文档检索和用户画像读取并行执行
 eyebrow: Engineering · 技术分享
 date: 2026 · 秋
-lang: zh-CN
-footer: 检索系统 · 技术分享模板
+footer: 检索延迟 · 示例数据
 authors:
-  - name: 你的名字
-    institution: 你的团队
+  - name: 陈一
+    institution: 搜索工程组
 themeConfig:
   presentation:
-    preset: ict
+    preset: songmo
 ---
-
-示例数据用于演示结构。开始使用时，替换标题、作者和全部实验结果。
 
 ---
 layout: toc
 sections:
   - title: 为什么慢
-    subtitle: 观测用户等待的路径
+    subtitle: 还原一次请求
     slideNo: 3
   - title: 如何改
-    subtitle: 并行计算与有界缓存
+    subtitle: 并行执行两项独立任务
     slideNo: 4
   - title: 怎样验证
-    subtitle: 同时检查延迟与正确性
-    slideNo: 6
+    subtitle: 复测延迟、错误率和排序结果
+    slideNo: 5
 ---
 
 ---
 layout: section
-index: 01
-kicker: 问题 · Observation
+kicker: 观察 · Observation
 ---
 
-# 用户在等哪一步？
+# 谁在等谁？
 
-先画出请求路径，再选择值得优化的部分。
+一次请求花了 180 毫秒。检索用了 90 毫秒，读取画像用了 70 毫秒，最后 20 毫秒才开始排序。
 
 ---
 layout: two-cols-header
 columnRatio: 0.6
 ---
 
-# 方法：把独立工作并行执行
+# 排序要等两份数据，检索不用等画像
 
 ::left::
 
@@ -55,48 +52,50 @@ const [documents, profile] = await Promise.all([
   retrieve(query),
   loadProfile(userId),
 ])
+
 return rank(documents, profile)
 ```
 
 ::right::
 
-## 成立的条件
+## 同一次请求
 
-- 两项任务彼此独立。
-- 每项任务有超时预算。
-- 失败必须能够被观测。
+- 串行耗时为 90 + 70 + 20
+- 并行耗时为 90 + 20
+
+两项任务同时开始，较慢的一项在第 90 毫秒返回。
 
 ::bottom::
 
-先验证依赖关系，再讨论并发收益。
+这次请求可以省下 70 毫秒。整批请求的收益还要复测。
 
 ---
 layout: two-cols
-columnRatio: 0.55
+columnRatio: 0.47
 ---
 
-# 方法与代价
+# 怎样复测？
 
 <Steps>
 
-1. 测量关键路径
-2. 识别独立工作
-3. 加入超时与取消
-4. 使用同一负载复测
+1. 固定索引与画像版本
+2. 回放同一批查询
+3. 逐条核对排序结果
+4. 统计延迟和错误率
 
 </Steps>
 
 ::right::
 
-# 不只看平均值
+# 同一负载下的结果
 
-| 指标 | 改造前 | 改造后 |
+| 指标 | 串行 | 并行 |
 | --- | ---: | ---: |
 | p50 延迟 | 180 ms | 110 ms |
 | p95 延迟 | 430 ms | 280 ms |
 | 错误率 | 0.2% | 0.2% |
 
-示例数据 · 相同负载。
+示例回放共 10,000 次请求，成功请求的排序结果一致。
 
 ---
 layout: fact
@@ -104,29 +103,31 @@ layout: fact
 
 # 35%
 
-p95 等待时间的示例降幅 · 430 ms → 280 ms。
+p95 延迟由 430 毫秒降到 280 毫秒，降幅约为 35%。
 
 ---
 layout: default
-kicker: 验证 · Operating boundary
+kicker: 上线 · Rollout
 ---
 
-# 结论旁边，写清适用条件
+# 并行之后，下游能承受吗？
 
-<Callout type="warning" title="负载变化后需要重新测量">
+两项任务同时发起，瞬时并发量可能上升。
 
-缓存命中率、下游限流和请求分布会改变关键路径。
+<Callout type="warning" title="继续观察高峰期">
+
+缓存命中率下降时，画像服务可能先达到并发上限。
 
 </Callout>
 
-- 报告负载、样本量和测量窗口。
-- 检查成功率与资源使用是否恶化。
-- 记录回滚条件与尚未覆盖的场景。
+- 为检索和画像请求分别设置超时，取消已无用的工作。
+- 先放开一小部分流量，记录下游排队时间和错误率。
+- 若排序结果偏离基线或错误率超出预算，切回串行路径。
 
 ---
 layout: end
 ---
 
-# 让优化回到用户的等待
+# 少等 150 毫秒
 
-用可复现的观测，解释收益与代价。
+这次回放里，p95 延迟下降了。下一步是在高峰流量下复测。

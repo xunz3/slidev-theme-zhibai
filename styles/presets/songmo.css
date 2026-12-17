@@ -1,115 +1,83 @@
-/* 松墨: monochrome structure leaves the seal and annotations as the only color. */
+/* 松墨 · high contrast type, tabular labels and no ornamental marks. */
+.slidev-layout[data-presentation-design="songmo"],
+.slidev-layout[data-presentation-design="songmo"] .slide-frame {
+  --presentation-font-display: var(--presentation-font-sans);
+  --presentation-font-quote: var(--presentation-font-sans);
+  --presentation-font-quote-cjk: var(--presentation-font-sans);
+  --presentation-font-label: var(--presentation-font-mono);
+  --presentation-cover-weight: 700;
+  --presentation-cover-tracking: -0.04em;
+  --presentation-heading-weight: 700;
+  --presentation-heading-letter-spacing: -0.035em;
+  --presentation-body-line-height: 1.5;
+  --presentation-media-radius: 0;
+  --presentation-media-shadow: none;
+}
+
 .slidev-layout[data-presentation-preset="songmo"] {
-  --zhubai-paper: #fbfaf7;
+  --zhubai-paper: #f8f8f6;
   --zhubai-ink: var(--zhubai-mo);
-  --zhubai-accent: var(--zhubai-mo);
-  --presentation-section-index-color: color-mix(in srgb, var(--presentation-text) 12%, transparent);
+  --zhubai-accent: var(--zhubai-ink);
 }
 
 html.dark .slidev-layout[data-presentation-preset="songmo"] {
   --zhubai-paper: #141414;
-  --zhubai-ink: #e8e6e1;
   --zhubai-surface: #222222;
 }
 
-.slidev-layout[data-presentation-preset="songmo"] .slide-frame {
-  --presentation-family-info: var(--presentation-text);
-  --presentation-family-positive: var(--presentation-text);
-  --presentation-family-caution: var(--presentation-text);
-  --presentation-family-danger: var(--presentation-text);
-  --presentation-family-question: var(--presentation-text);
-}
-
-.slidev-layout[data-presentation-preset="songmo"] a:not(.slide-layout-toc__button) {
-  color: var(--presentation-text);
-  text-decoration-line: underline;
-  text-decoration-color: currentColor;
-}
-
-/* A modern monochrome essay: sans display, quiet folios, no decorative bands. */
-.slidev-layout[data-presentation-preset="songmo"],
-.slidev-layout[data-presentation-preset="songmo"] .slide-frame {
-  --presentation-font-display: var(--presentation-font-sans);
-  --presentation-font-quote: var(--presentation-font-sans);
-  --presentation-font-quote-cjk: var(--presentation-font-sans);
-  --presentation-cover-weight: 600;
-  --presentation-cover-tracking: -0.035em;
-  --presentation-cover-measure: 20ch;
-  --presentation-body-line-height: 1.5;
-  --presentation-media-radius: 0;
-  --presentation-media-shadow: none;
-  --presentation-blockquote-font-style: normal;
-  --presentation-table-header-bg: transparent;
-  --presentation-code-border: var(--presentation-border-strong);
-  --presentation-family-info: var(--presentation-text);
-  --presentation-family-positive: var(--presentation-text);
-  --presentation-family-caution: var(--presentation-text);
-  --presentation-family-danger: var(--presentation-text);
-  --presentation-family-question: var(--presentation-text);
-  --presentation-chart-2: color-mix(in srgb, var(--presentation-text) 72%, var(--presentation-bg));
-  --zhubai-chart-2: var(--presentation-chart-2);
-}
-
-/* Visual covers keep their own spacing without overriding dense title budgets. */
-.slidev-layout.cover[data-presentation-preset="songmo"] :where(.slide-cover--has-visual) .slide-cover__main {
-  align-content: center;
-  padding-bottom: 2rem;
-}
-
-.slidev-layout.cover[data-presentation-preset="songmo"] .slide-cover__meta {
-  border-top-color: var(--presentation-border-strong);
-}
-
-.slidev-layout[data-presentation-preset="songmo"] .presentation-callout[data-callout-family="quotation"] {
-  padding-inline-start: 1.2rem;
-  border-block: 0;
-  border-inline-start: 2px solid var(--presentation-text);
-}
-
-.slidev-layout[data-presentation-preset="songmo"] .presentation-callout[data-callout-family="quotation"]::before,
-.slidev-layout.quote[data-presentation-preset="songmo"] .slide-layout-quote::before {
-  content: none;
-}
-
-.slidev-layout.quote[data-presentation-preset="songmo"] .slide-layout-quote {
-  padding: 0.5rem 0 0.5rem 1.75rem;
-  border-inline-start: 2px solid var(--presentation-text);
-}
-
-.slidev-layout[data-presentation-preset="songmo"] .slide-layout-section__dot {
-  display: none;
-}
-
-.slidev-layout.section[data-presentation-preset="songmo"] .slide-layout-section__index {
-  font-family: var(--presentation-font-mono);
-  font-size: 5rem;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.06em;
-}
-
-/* Ruled and monochrome tables keep their paper surface in both modes. */
-html.dark .slidev-layout[data-presentation-preset="songmo"],
-html.dark .slidev-layout[data-presentation-preset="songmo"] .slide-frame {
-  --presentation-table-header-bg: transparent;
-}
-
-/* An ink opening gives way to paper when the argument begins. */
-.slidev-layout.cover[data-presentation-preset="songmo"]:not(.slidev-layout--custom-background) {
-  --zhubai-paper: #20211f;
-  --zhubai-ink: #f5f4ef;
-  --zhubai-mo: var(--zhubai-ink);
+/* Ink bookends, paper in between. Author backgrounds take precedence. */
+.slidev-layout:is(.cover, .closing)[data-presentation-preset="songmo"]:not(.slidev-layout--custom-background) {
+  --zhubai-paper: #191a19;
+  --zhubai-ink: #f7f6f1;
   --zhubai-surface: #2c2d2b;
   --presentation-focus: #ed967f;
 }
 
-.slidev-layout.cover[data-presentation-preset="songmo"] .slide-frame {
-  --presentation-cover-size: 5.75rem;
-  --presentation-cover-weight: 700;
-  --presentation-cover-measure: 100%;
+.slidev-layout[data-presentation-preset="songmo"],
+.slidev-layout[data-presentation-preset="songmo"] .slide-frame {
+  --presentation-cover-size: 5rem;
+  --presentation-cover-max-size: 7.5rem;
   --presentation-cover-inset-x: 3rem;
+  --presentation-cover-leading: 1.04;
+  --presentation-family-info: var(--presentation-text);
+  --presentation-family-positive: var(--presentation-text);
+  --presentation-family-caution: var(--presentation-text);
+  --presentation-family-danger: var(--presentation-text);
+  --presentation-family-question: var(--presentation-text);
+  --presentation-chart-2: color-mix(in srgb, var(--presentation-text) 66%, var(--presentation-bg));
+  --zhubai-chart-2: var(--presentation-chart-2);
 }
 
-.slidev-layout.cover[data-presentation-preset="songmo"] .slide-cover__eyebrow {
-  font-family: var(--presentation-font-mono);
-  letter-spacing: 0.06em;
+.slidev-layout[data-presentation-preset="songmo"] a:not(.slide-layout-toc__button) {
+  color: var(--presentation-text);
+  text-decoration-color: currentColor;
+}
+
+.slidev-layout.cover[data-presentation-design="songmo"] .slide-cover__meta,
+.slidev-layout[data-presentation-design="songmo"] .slide-frame__footer {
+  border-top: 1px solid var(--presentation-text);
+}
+
+.slidev-layout[data-presentation-design="songmo"] .presentation-callout[data-callout-family="quotation"],
+.slidev-layout.quote[data-presentation-design="songmo"] .slide-layout-quote {
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  border-block: 0;
+  border-inline-start: 3px solid var(--presentation-accent);
+}
+
+.slidev-layout[data-presentation-design="songmo"] .presentation-callout[data-callout-family="quotation"]::before,
+.slidev-layout.quote[data-presentation-design="songmo"] .slide-layout-quote::before {
+  content: none;
+}
+
+.slidev-layout[data-presentation-design="songmo"] .slide-layout-section__index {
+  font-weight: 700;
+  font-size: 11rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+
+.slidev-layout[data-presentation-design="songmo"] .slide-layout-section__main {
+  border-top: 2px solid var(--presentation-accent);
+  padding-top: 1rem;
 }

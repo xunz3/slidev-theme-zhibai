@@ -36,7 +36,7 @@
 
 .slidev-layout[data-presentation-native="two-cols-header"] :is(.col-left, .col-right) {
   min-width: 0;
-  align-content: safe center;
+  align-content: start;
 }
 
 .slidev-layout[data-presentation-native="two-cols-header"] .col-header > :last-child {
@@ -48,6 +48,7 @@
     var(--presentation-slide-inset-bottom)
     + var(--presentation-footer-gap)
     + var(--presentation-footer-padding)
+    + 1px
     + var(--presentation-chrome-size) * var(--presentation-footer-line-height)
   );
 }

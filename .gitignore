@@ -19,4 +19,21 @@ coverage/
 .vscode/
 .idea/
 components.d.ts
+
+# Keep current guides in Git. Drafts, reviews and generated specs stay local.
+/docs/*
+!/docs/configuration.md
+!/docs/releasing.md
+/design/
+/designs/
+/plans/
+/archive/
+/.specify/
+/spec/
+specs/
+*.spec.md
+/design.md
+/spec.md
+/DESIGN.md
+/SPEC.md
 references/
