@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.0 — 2026-12-22
 
 - Organize the five preset names into three typographic styles and two institutional editions. Existing preset values still work.
 - Size cover titles to the available space. Only an author-supplied image or visual slot adds a second column.
